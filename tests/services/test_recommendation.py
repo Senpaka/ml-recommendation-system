@@ -95,7 +95,7 @@ def test_cold_start_returns_popular_without_ranking(service, dependencies):
 
     dependencies["build_features"].assert_not_called()
     dependencies["pool"].assert_not_called()
-    dependencies["ranker"].assert_not_called()
+    dependencies["ranker"].predict.assert_not_called()
 
 
 def test_personalized_recommender_are_sorted_and_limited(service, dependencies):
