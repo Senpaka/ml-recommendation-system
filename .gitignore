@@ -1,4 +1,5 @@
 .env
+/docker/postgres/.env
 /datasets
 /notebook/data
 /notebook/catboost_info
