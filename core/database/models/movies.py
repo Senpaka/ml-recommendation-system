@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import (
     BigInteger,
     Column,
@@ -11,6 +13,9 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from core.database.base import Base
+
+if TYPE_CHECKING:
+    from core.database.models.rating import Rating
 
 movie_genres = Table(
     "movie_genres",
@@ -39,6 +44,10 @@ class Movie(Base):
     __tablename__ = "movies"
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
+
+    movielens_id: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True, unique=True
+    )
 
     title: Mapped[str] = mapped_column(String(255), nullable=False)
 

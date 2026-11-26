@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     BigInteger,
@@ -13,6 +14,10 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from core.database.base import Base
+
+if TYPE_CHECKING:
+    from core.database.models.movies import Movie
+    from core.database.models.users import User
 
 
 class Rating(Base):
