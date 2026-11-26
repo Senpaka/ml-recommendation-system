@@ -1,6 +1,7 @@
 import logging
+from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
@@ -22,7 +23,7 @@ def health() -> dict[str, str]:
     }
 
 @router.get("/ready")
-def health_db(session: Session = Depends(get_db)) -> dict[str, str]:
+def health_db(session: Session = Annotated[Session, Depends(get_db)]) -> dict[str, str]:
     """
     Check database connection
     """
@@ -34,7 +35,8 @@ def health_db(session: Session = Depends(get_db)) -> dict[str, str]:
         }
     
     except Exception as e:
-        logger.exception("Database connection failed: %s", e)
-        return {
-            "status": "503",
-        }
+        logger.exception("Database connection failed")
+        return HTTPException(
+            status_code=503,
+            detail="Failed connection to database"
+        )
