@@ -1,10 +1,8 @@
 from logging.config import fileConfig
 
-from dotenv import load_dotenv
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool, URL, create_engine
-
 from alembic import context
+from dotenv import load_dotenv
+from sqlalchemy import URL, create_engine, pool
 
 from core.paths import PROJECT_ROOT
 
@@ -12,8 +10,9 @@ from core.paths import PROJECT_ROOT
 # access to the values within the .ini file in use.
 load_dotenv(PROJECT_ROOT / ".env")
 
-from core.database import Base, models  # noqa: E402
 import os
+
+from core.database import Base
 
 config = context.config
 
@@ -74,7 +73,10 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
-    connectable = create_engine(DATABASE_URL, poolclass=pool.NullPool,)
+    connectable = create_engine(
+        DATABASE_URL,
+        poolclass=pool.NullPool,
+    )
 
     with connectable.connect() as connection:
         context.configure(

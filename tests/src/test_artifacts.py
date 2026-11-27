@@ -47,7 +47,8 @@ def test_save_load_ranker_retrieval_and_metadata(
         metrics={"recall@10": 0.25},
     )
 
-    loaded = load_artifacts(str(directory))
+    (saved_directory,) = directory.parent.glob(f"{directory.name}_*")
+    loaded = load_artifacts(str(saved_directory))
     after = loaded["retrieval"].make_candidates([20, 37])
 
     pd.testing.assert_frame_equal(before, after)

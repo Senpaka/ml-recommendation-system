@@ -1,8 +1,8 @@
 import json
+import time
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
-import time
 
 import joblib
 import pandas as pd
@@ -23,7 +23,7 @@ def save_artifacts(
     config: Config,
     metrics: dict[str, int | float],
 ) -> None:
-    
+
     path = Path(f"{directory}{time.strftime('_%Y%m%d_%H%M%S')}")
     path.mkdir(parents=True, exist_ok=True)
 

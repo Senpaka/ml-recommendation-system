@@ -30,7 +30,7 @@ def load_training_data_from_db(
         """,
         connection,
     )
-    
+
     genre_flags = pd.crosstab(movie_genres["movie_id"], movie_genres["genre"])
     genre_flags = genre_flags.reindex(movies["movie_id"], fill_value=0).astype("int8")
     movies = movies.join(genre_flags, on="movie_id")

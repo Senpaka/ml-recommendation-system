@@ -1,6 +1,5 @@
+from collections.abc import Iterator
 
-
-from alembic.migration import Iterator
 from fastapi import Request
 from sqlalchemy.orm import Session, sessionmaker
 

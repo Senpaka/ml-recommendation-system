@@ -50,7 +50,8 @@ def test_train_cpu_saves_loadable_working_artifacts(
     assert 0 <= metrics["recall@10"] <= 1
     assert 0 <= metrics["ndcg@10"] <= 1
 
-    artifacts = load_artifacts(str(tmp_path / "artifacts/current"))
+    (saved_directory,) = (tmp_path / "artifacts").glob("current_*")
+    artifacts = load_artifacts(str(saved_directory))
     expected_users, expected_movies, expected_history = preprocess_data(*raw_dataset)
 
     retrieval = artifacts["retrieval"]

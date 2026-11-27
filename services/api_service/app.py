@@ -24,7 +24,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     setup_logging()
 
     artifacts_path = Path(__file__).resolve().parents[2] / "artifacts" / "current"
-    
+
     engine = create_engine(get_settings().database_url, pool_pre_ping=True)
 
     logger.info("Loading recommendation artifacts from %s", artifacts_path)

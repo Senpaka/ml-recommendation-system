@@ -9,12 +9,12 @@ from src.data.preprocessing import (
 )
 
 
-def test_movies_handle_missing_values_and_extract_features():
+def test_movies_filter_invalid_ids_and_fill_missing_titles():
     raw = pd.DataFrame(
         {
             "movie_id": ["500", "900", "bad"],
-            "title": ["Film (1999)", None, "Discarded"],
-            "genre": ["Action|Comedy", None, "Drama"],
+            "title": ["Film", None, "Discarded"],
+            "release_year": [1999, None, 2000],
         }
     )
 
@@ -22,12 +22,27 @@ def test_movies_handle_missing_values_and_extract_features():
     result = preprocess_movies(raw).set_index("movie_id")
 
     assert set(result.index) == {500, 900}
-    assert result.loc[500, "year"] == 1999
-    assert result.loc[500, "Action"] == result.loc[500, "Comedy"] == 1
+    assert result.loc[500, "title"] == "Film"
     assert result.loc[900, "title"] == "unknown"
-    assert result.loc[900, "genre"] == "unknown"
-    assert pd.isna(result.loc[900, "year"])
     pd.testing.assert_frame_equal(raw, original)
+
+
+def test_movies_from_db_keep_genre_flags_and_nullable_year():
+    raw = pd.DataFrame(
+        {
+            "movie_id": [500, 900],
+            "title": ["Film", "Undated"],
+            "release_year": [1999, None],
+            "Action": [1, 0],
+        }
+    )
+
+    result = preprocess_movies(raw).set_index("movie_id")
+
+    assert result["Action"].tolist() == [1, 0]
+    assert result["year"].dtype == pd.Int16Dtype()
+    assert result.loc[500, "year"] == 1999
+    assert pd.isna(result.loc[900, "year"])
 
 
 def test_users_normalize_categories_without_losing_zip_zeroes():

@@ -25,9 +25,10 @@ def get_batch_recommendations(
         service: RecommendationService = request.app.state.recommendation_service
         return service.recommend_batch(user_ids=user_ids, k=k)
 
-    except Exception as e:
-        logger.exception("Failed to get batch recommendations: %s", e)
+    except Exception:
+        logger.exception("Failed to get batch recommendations")
         raise
+
 
 @router.get("/{user_id}", response_model=list[RecommendationItem])
 def get_recommendations(
@@ -39,7 +40,7 @@ def get_recommendations(
     try:
         service: RecommendationService = request.app.state.recommendation_service
         return service.recommend(user_id=user_id, k=k)
-    
-    except Exception as e:
-        logger.exception("Failed to get recommendations for user %s: %s", user_id, e)
+
+    except Exception:
+        logger.exception("Failed to get recommendations for user %s", user_id)
         raise

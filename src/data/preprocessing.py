@@ -28,7 +28,7 @@ def preprocess_movies(df: pd.DataFrame) -> pd.DataFrame:
     df["title"] = df["title"].fillna("unknown")
 
     df["year"] = df.pop("release_year").astype("Int16")
-    
+
     return df
 
 
