@@ -23,21 +23,13 @@ def preprocess_data(
 
 
 def preprocess_movies(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
+    df = _validate_id(df.copy(), "movie_id").dropna(subset=["movie_id"])
+    df = df.astype({"movie_id": "int32", "title": "string"})
+    df["title"] = df["title"].fillna("unknown")
 
-    df = _validate_id(df, "movie_id")
-    df = _movie_handle_missing(df)
-
-    df = df.astype({"movie_id": "int32", "title": "string", "genre": "string"})
-
-    df["year"] = pd.to_numeric(
-        df["title"].str.extract(r"\((\d{4})\)\s*$")[0],
-        errors="coerce",
-    )
-
-    genres = df.genre.str.get_dummies("|")
-
-    return pd.concat([df, genres], axis=1)
+    df["year"] = df.pop("release_year").astype("Int16")
+    
+    return df
 
 
 def preprocess_users(df: pd.DataFrame) -> pd.DataFrame:
@@ -73,18 +65,6 @@ def preprocess_interactions(df: pd.DataFrame) -> pd.DataFrame:
             "timestamp": "int64",
         }
     )
-
-
-# =========================Вспомогательные методы для фильмов=========================
-
-
-def _movie_handle_missing(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.dropna(subset=["movie_id"])
-
-    df["title"] = df["title"].fillna("unknown")
-    df["genre"] = df["genre"].fillna("unknown")
-
-    return df
 
 
 # =========================Вспомогательные методы для пользователей=========================
