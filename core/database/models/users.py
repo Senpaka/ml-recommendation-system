@@ -8,7 +8,6 @@ from sqlalchemy import (
     Identity,
     Integer,
     String,
-    UniqueConstraint,
     func,
     text,
 )
@@ -22,14 +21,7 @@ if TYPE_CHECKING:
 
 class User(Base):
     __tablename__ = "users"
-    __table_args__ = (
-        UniqueConstraint("source", "source_user_id", name="uq_users_source_user_id"),
-    )
 
-    source: Mapped[str] = mapped_column(
-        String(32), nullable=False, server_default=text("'app'")
-    )
-    source_user_id: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
     is_active: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("true")
     )

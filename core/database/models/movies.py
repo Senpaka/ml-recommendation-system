@@ -45,10 +45,6 @@ class Movie(Base):
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
 
-    movielens_id: Mapped[int | None] = mapped_column(
-        BigInteger, nullable=True, unique=True
-    )
-
     title: Mapped[str] = mapped_column(String(255), nullable=False)
 
     genres: Mapped[list["Genre"]] = relationship(
