@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from catboost import CatBoostRanker, Pool
@@ -12,7 +14,11 @@ from src.retrieval import RetrievalPipeline
 
 
 def train(
-    users: pd.DataFrame, movies: pd.DataFrame, interactions: pd.DataFrame
+    users: pd.DataFrame,
+    movies: pd.DataFrame,
+    interactions: pd.DataFrame,
+    *,
+    artifacts_dir: str | Path = "artifacts/current",
 ) -> tuple[CatBoostRanker, dict[str, int | float]]:
 
     config = Config()
@@ -80,7 +86,7 @@ def train(
     test_retrieval.fit(interactions_df)
 
     save_artifacts(
-        directory="artifacts/current",
+        directory=str(artifacts_dir),
         ranker=model,
         retrieval=test_retrieval,
         users=users_df,
@@ -196,8 +202,6 @@ def _evaluate_ranker(
 
 
 if __name__ == "__main__":
-    from pathlib import Path
-
     DATA_DIR = Path(__file__).resolve().parent.parent / "datasets"
 
     df_movies = pd.read_csv(
