@@ -1,13 +1,17 @@
+import argparse
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from catboost import CatBoostRanker, Pool
+from sqlalchemy import create_engine
 
+from core.paths import ARTIFACTS_DIR
 from src.artifacts import save_artifacts
 from src.config import Config
 from src.data.preprocessing import preprocess_data
 from src.data.temporal_split import TemporalSplit
+from src.data.training_db import load_training_data_from_db
 from src.features.features import add_labels, build_features
 from src.metrics.metrics import ndcg_at_k, recall_at_k
 from src.retrieval import RetrievalPipeline
@@ -202,32 +206,31 @@ def _evaluate_ranker(
 
 
 if __name__ == "__main__":
-    DATA_DIR = Path(__file__).resolve().parent.parent / "datasets"
+    parser = argparse.ArgumentParser(description="Train recommendation model")
+    parser.add_argument("--artifacts-name", type=str, default="db_experiment")
+    args = parser.parse_args()
 
-    df_movies = pd.read_csv(
-        DATA_DIR / "movies.dat",
-        sep="::",
-        engine="python",
-        encoding="Latin-1",
-        names=["movie_id", "title", "genre"],
+    from core.settings import get_settings
+
+    artifacts_dir = ARTIFACTS_DIR / args.artifacts_name
+
+    engine = create_engine(
+        get_settings().database_url,
+        pool_pre_ping=True,
+        isolation_level="REPEATABLE READ",
     )
 
-    df_rating = pd.read_csv(
-        DATA_DIR / "ratings.dat",
-        sep="::",
-        engine="python",
-        encoding="Latin-1",
-        names=["user_id", "movie_id", "rating", "timestamp"],
-    )
+    try:
+        with engine.connect() as connection:
+            users_df, movies_df, ratings_df = load_training_data_from_db(connection)
+    finally:
+        engine.dispose()
 
-    df_users = pd.read_csv(
-        DATA_DIR / "users.dat",
-        sep="::",
-        engine="python",
-        encoding="Latin-1",
-        names=["user_id", "gender", "age_group", "occupation", "zip_code"],
+    model, metrics = train(
+        users_df,
+        movies_df,
+        ratings_df,
+        artifacts_dir=artifacts_dir,
     )
-
-    model, metrics = train(df_users, df_movies, df_rating)
 
     print(metrics)
