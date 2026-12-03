@@ -43,9 +43,9 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     logger.info("Recommendation service is ready")
 
     try:
-        engine.dispose()
         yield
     finally:
+        engine.dispose()
         logger.info("Application is shutting down")
 
 
