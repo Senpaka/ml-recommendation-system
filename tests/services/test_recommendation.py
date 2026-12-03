@@ -89,6 +89,7 @@ def test_cold_start_returns_popular_without_ranking(service, dependencies):
     retrieval.recommend_popular.assert_called_once_with(
         user_id=999,
         k=2,
+        exclude_ids=None,
     )
 
     retrieval.make_candidates.assert_not_called()
@@ -109,7 +110,7 @@ def test_personalized_recommender_are_sorted_and_limited(service, dependencies):
     retrieval = dependencies["retrieval"]
 
     retrieval.can_personalize.assert_called_once_with(42)
-    retrieval.make_candidates.assert_called_once_with(users=[42])
+    retrieval.make_candidates.assert_called_once_with(users=[42], exclude_by_user={})
     retrieval.recommend_popular.assert_not_called()
 
     dependencies["ranker"].predict.assert_called_once_with(sentinel.pool)

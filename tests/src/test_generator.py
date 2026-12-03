@@ -66,6 +66,22 @@ def test_limit_is_applied_per_user(history):
     assert result["movie_id"].tolist() == [300, 300]
 
 
+def test_batch_excludes_each_users_rated_movies_before_limit(history):
+    generator, sources, data = make_generator(history, limit=1)
+    user_indices = np.array([data.user_to_idx[20], data.user_to_idx[100]])
+    for source in sources:
+        source.recommend.return_value = [(600, 0.9), (700, 0.8)]
+
+    result = generator.build_candidates(
+        user_indices, exclude_by_user={20: {600}, 100: {700}}
+    )
+
+    assert result.groupby("user_id")["movie_id"].agg(list).to_dict() == {
+        20: [700],
+        100: [600],
+    }
+
+
 def test_empty_sources_return_empty_frame(history):
     generator, sources, _ = make_generator(history)
 

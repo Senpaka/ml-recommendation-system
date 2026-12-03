@@ -21,6 +21,15 @@ def test_recommendations_exclude_seen_movies(popularity_history):
     assert limited == recommendations[:1]
 
 
+def test_new_user_skips_rated_top_movie(popularity_history):
+    model = Recommender().fit(popularity_history)
+    first, second = model.recommend(user_idx=None, k=2)
+
+    recommendations = model.recommend(user_idx=None, k=1, exclude_ids={first[0]})
+
+    assert recommendations == [second]
+
+
 def test_recommend_raises(popularity_history, small_history):
     model = Recommender()
     model.fit(popularity_history)
