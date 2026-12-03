@@ -25,16 +25,33 @@ class RecommendationService:
 
         return cls(artifacts=load_artifacts(str(path)))
 
-    def recommend(self, user_id: int, k: int = 10) -> list[dict[str, int | float]]:
-        return self.recommend_batch(user_ids=[user_id], k=k)[user_id]
+    def recommend(
+        self,
+        user_id: int,
+        k: int = 10,
+        exclude_ids: set[int] | None = None,
+    ) -> list[dict[str, int | float]]:
+
+        watched_by_user = {user_id: exclude_ids} if exclude_ids else {}
+
+        return self.recommend_batch(
+            user_ids=[user_id],
+            k=k,
+            exclude_by_user=watched_by_user,
+        )[user_id]
 
     def recommend_batch(
-        self, user_ids: list[int], k: int = 10
+        self,
+        user_ids: list[int],
+        k: int = 10,
+        exclude_by_user: dict[int, set[int]] | None = None,
     ) -> dict[int, list[dict[str, int | float]]]:
 
         if k <= 0:
             logger.error("Generating is dropped. k must be positive.")
             raise ValueError("k must be positive.")
+
+        watched_by_user = exclude_by_user or {}
 
         user_ids = list(dict.fromkeys(user_ids))
 
@@ -58,7 +75,9 @@ class RecommendationService:
 
             logger.debug(f"Using popular recommendations: user_id={user_id}")
 
-            recommendations = retrieval.recommend_popular(user_id=user_id, k=k)
+            recommendations = retrieval.recommend_popular(
+                user_id=user_id, k=k, exclude_ids=watched_by_user.get(user_id)
+            )
 
             results[user_id] = [
                 {
@@ -75,7 +94,9 @@ class RecommendationService:
             f"Using full pipeline recommendations: user_count={len(warm_user_ids)}"
         )
 
-        candidates = retrieval.make_candidates(users=warm_user_ids)
+        candidates = retrieval.make_candidates(
+            users=warm_user_ids, exclude_by_user=watched_by_user
+        )
 
         if candidates.empty:
             logger.warning(
