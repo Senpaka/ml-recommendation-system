@@ -19,6 +19,35 @@ services:
       timeout: 5s
       retries: 5
       start_period: 5s
+
+  api:
+    container_name: api_service
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: services/api_service/DOCKERFILE
+    environment:
+      DATABASE_URL: ${DOCKER_DATABASE_URL}
+    ports:
+      - "0.0.0.0:8000:8000"
+    volumes:
+      - ./artifacts/current:/usr/src/app/artifacts/current:ro
+    
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"
+
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     
 volumes:
   postgres_data:
