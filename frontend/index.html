@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Рекомендации фильмов</title>
+</head>
+
+<body>
+    <h1>Рекомендации фильмов</h1>
+
+    <form id="user-id-form">
+        <label for="user-id">ID пользователя:</label>
+        <input id="user-id" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="Например, 234" required>
+        <button type="submit">Выбрать пользователя</button>
+    </form>
+    <p id="selected-user" role="status">Введите ID пользователя.</p>
+
+    <h2>Рекомендации</h2>
+
+    <button type="button" id="recommendation-button" disabled>
+        Получить рекомендации пользователя
+    </button>
+    <p id="recommendation-status" role="status"></p>
+    <ul id="recommendations"></ul>
+
+    <h2>Последние оцененные фильмы</h2>
+
+    <button type="button" id="history-button" disabled>
+        Получить историю пользователя
+    </button>
+    <p id="history-status" role="status"></p>
+    <ul id="history"></ul>
+
+    <script>
+        const form = document.getElementById('user-id-form');
+        const userIdInput = document.getElementById('user-id');
+        const selectetdUserLabel = document.getElementById('selected-user');
+
+        const recommendationButton = document.getElementById("recommendation-button");
+        const recommendationStatus = document.getElementById("recommendation-status");
+        const recommendations = document.getElementById("recommendations");
+
+        const historyButton = document.getElementById("history-button")
+        const historyStatus = document.getElementById("history-status")
+        const history = document.getElementById("history")
+
+        let selectedUser = null;
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            selectedUser = { id: userIdInput.value };
+            selectetdUserLabel.textContent = `Выбран пользователь №${selectedUser.id}`;
+
+            recommendations.replaceChildren();
+            history.replaceChildren();
+            recommendationStatus.textContent = "";
+            historyStatus.textContent = "";
+
+            recommendationButton.disabled = false;
+            historyButton.disabled = false
+        });
+
+
+        recommendationButton.addEventListener("click", () => {
+            loadMovies((id) => `/recommendations/${id}?k=10`, recommendations, recommendationStatus, (movie) => {
+                const title = movie.title ?? `Фильм №${movie.movie_id}`;
+                return `${title} · Оценка модели ${movie.score.toFixed(3)}`;
+            });
+        });
+
+
+        historyButton.addEventListener("click", () => {
+            loadMovies((id) => `/profile/${id}/history`, history, historyStatus, (movie) => {
+                return `${movie.title} · Ваша оценка ${movie.rating}/5`
+            });
+        });
+
+        async function loadMovies(makeUrl, list, status, formatMovie) {
+            const user = selectedUser;
+            if (!user) return;
+
+            list.replaceChildren();
+            status.textContent = "Загружаем..."
+
+            try {
+                const response = await fetch(makeUrl(user.id));
+
+                if (response.status === 404) throw new Error("Пользователь не найден.");
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const movies = await response.json()
+                if (user !== selectedUser) return;
+
+                for (const movie of movies) {
+                    const item = document.createElement("li")
+                    item.textContent = formatMovie(movie);
+                    list.append(item);
+                }
+
+                status.textContent = movies.length ? "" : "Список пуст.";
+            } catch (error) {
+                if (user === selectedUser) status.textContent = error.message;
+            }
+        }
+
+    </script>
+</body>
