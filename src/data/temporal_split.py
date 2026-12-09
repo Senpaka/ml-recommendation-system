@@ -129,13 +129,13 @@ def chronological_windows(
 
     if len(unique_times) < 3:
         raise ValueError("Training requires at least three distinct timestamps")
-    
+
     train_start = timestamps[int(len(ordered) * 0.64)]
     train_start = max(unique_times[1], min(train_start, unique_times[-2]))
 
     next_time = unique_times[unique_times.searchsorted(train_start, side="right")]
     test_start = max(timestamps[int(len(ordered) * 0.80)], next_time)
-    
+
     return (
         ordered[timestamps < train_start],
         ordered[(timestamps >= train_start) & (timestamps < test_start)],

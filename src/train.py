@@ -55,12 +55,12 @@ def train(
 
     if not target_users:
         raise ValueError("No users with positive history in the ranker training window")
-    
+
     candidates = retrieval.make_candidates(target_users)
 
     if candidates.empty:
         raise ValueError("No candidates in the ranker training window")
-    
+
     train_rank_df = add_labels(
         build_features(
             candidates, train_history, users_df, movies_df, query_prefix="train"
@@ -72,7 +72,7 @@ def train(
         raise ValueError(
             "No candidate group with different relevance labels in training window"
         )
-    
+
     X_train = train_rank_df.drop(columns=config.COLUMNS_TO_DROP)
     feature_columns = X_train.columns.tolist()
 
@@ -97,7 +97,7 @@ def train(
     model.fit(train_pool, use_best_model=False)
 
     del train_pool, X_train, train_rank_df, candidates
-    
+
     retrieval.fit(train_df)
 
     pipeline = RecommendationPipeline(
@@ -132,7 +132,7 @@ def train(
 def _evaluate_ranker(
     pipeline: RecommendationPipeline, target: pd.DataFrame, k: int = 10
 ) -> dict[str, int | float]:
-    
+
     if k <= 0:
         raise ValueError("k must be positive")
 
@@ -190,7 +190,7 @@ def _evaluate_ranker(
             recall, ndcg = np.mean(scores, axis=0)
             metrics[f"{prefix}recall@{k}"] = float(recall)
             metrics[f"{prefix}ndcg@{k}"] = float(ndcg)
-            
+
     return metrics
 
 

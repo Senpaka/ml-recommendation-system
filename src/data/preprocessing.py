@@ -140,7 +140,7 @@ def _validate_id(df: pd.DataFrame, name_id: str) -> pd.DataFrame:
 
 
 def _parse_id(value: object) -> int | None:
-    if isinstance(value, (float, np.floating)) and abs(value) >= 2**53:
+    if isinstance(value, (float, np.floating)) and abs(float(value)) >= 2**53:
         return None
 
     try:
