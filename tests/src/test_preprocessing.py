@@ -77,7 +77,7 @@ def test_users_normalize_categories_without_losing_zip_zeroes():
     [
         ("user_id", 0),
         ("user_id", 1.5),
-        ("user_id", 2**31),
+        ("user_id", 2**63),
         ("movie_id", "bad"),
         ("movie_id", -1),
         ("rating", 0),
@@ -105,3 +105,21 @@ def test_invalid_interaction_is_removed(column, value):
     assert str(result["rating"].dtype) == "float32"
     assert str(result["timestamp"].dtype) == "int64"
     pd.testing.assert_frame_equal(raw, original)
+
+
+@pytest.mark.parametrize("dtype", ["Int64", "string", "object"])
+def test_interactions_preserve_large_ids_next_to_missing_values(dtype):
+    ids = [2**31, 2**53 + 1, 2**63 - 1]
+    raw = pd.DataFrame(
+        {
+            "user_id": pd.Series([*ids, None], dtype=dtype),
+            "movie_id": pd.Series([*reversed(ids), None], dtype=dtype),
+            "rating": 5,
+            "timestamp": 42,
+        }
+    )
+
+    result = preprocess_interactions(raw)
+
+    assert result["user_id"].tolist() == ids
+    assert result["movie_id"].tolist() == ids[::-1]

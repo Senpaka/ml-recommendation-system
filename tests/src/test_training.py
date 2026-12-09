@@ -1,3 +1,5 @@
+from unittest.mock import Mock
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -9,30 +11,26 @@ from src.features.features import build_features
 from src.train import _evaluate_ranker
 
 
-class FixedRanker:
-    def predict(self, pool):
-        assert pool.get_feature_names() == ["signal"]
-        return np.array([0.1, 0.9])
-
-
-def test_evaluation_includes_users_without_predictions():
-    data = pd.DataFrame({"user_id": [20, 20], "movie_id": [500, 900], "signal": [0, 1]})
-
+def test_evaluation_includes_cold_users_and_empty_predictions():
+    pipeline = Mock()
+    pipeline.recommend_batch.return_value = {20: [{"movie_id": 900}], 100: []}
+    retrieval = pipeline.retrieval
+    retrieval.can_personalize.side_effect = lambda u: u == 20
+    retrieval.recommend_popular.return_value = []
     target = pd.DataFrame(
         {"user_id": [20, 100], "movie_id": [900, 300], "rating": [5, 4]}
     )
-
-    metrics = _evaluate_ranker(FixedRanker(), data, target, ["signal"], [], k=10)
-
-    assert metrics == {"recall@10": 0.5, "ndcg@10": 0.5, "evaluated_users": 2}
+    metrics = _evaluate_ranker(pipeline, target)
+    assert metrics["recall@10"] == metrics["ndcg@10"] == 0.5
+    assert metrics["warm_recall@10"] == 1
+    assert metrics["cold_recall@10"] == 0
+    assert metrics["evaluated_users"] == 2
 
 
 def test_evaluation_rejects_target_without_positives():
-    data = pd.DataFrame({"user_id": [20, 20], "movie_id": [500, 900], "signal": [0, 1]})
     target = pd.DataFrame({"user_id": [20], "movie_id": [900], "rating": [2]})
-
     with pytest.raises(ValueError, match="No positive interactions"):
-        _evaluate_ranker(FixedRanker(), data, target, ["signal"], [], k=10)
+        _evaluate_ranker(Mock(), target)
 
 
 def test_train_cpu_saves_loadable_working_artifacts(
@@ -82,3 +80,25 @@ def test_train_cpu_saves_loadable_working_artifacts(
 
     assert np.isfinite(after).all()
     np.testing.assert_allclose(after, before)
+
+
+def test_single_rating_users_in_train_and_test_windows(
+    raw_dataset, fast_config, tmp_path, monkeypatch
+):
+    import src.train as training
+
+    users, movies, ratings = raw_dataset
+    new_users = users.iloc[:2].assign(user_id=[901, 902])
+    first_ratings = ratings.iloc[:2].assign(
+        user_id=[901, 902], timestamp=[1011, 1015], rating=5
+    )
+    monkeypatch.setattr(training, "Config", lambda: fast_config)
+    monkeypatch.chdir(tmp_path)
+
+    _, metrics = training.train(
+        pd.concat([users, new_users]), movies, pd.concat([ratings, first_ratings])
+    )
+
+    assert metrics["warm_evaluated_users"] == 8
+    assert metrics["cold_evaluated_users"] == 1
+    assert metrics["evaluated_users"] == 9

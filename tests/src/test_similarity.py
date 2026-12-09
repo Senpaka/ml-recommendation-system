@@ -20,7 +20,7 @@ def test_similarity_finds_co_rated_unseen_movie():
     history["user_idx"] = history.user_id.map(data.user_to_idx)
 
     model = SimilarityRecommender(k_neighbors=2).fit(data=data, history=history)
-    results = model.recommend(data.user_to_idx[20], k=1)
+    results = model.recommend(data.user_to_idx[20], k=10)
 
     assert len(results) == 1
     assert results[0][0] == 900
