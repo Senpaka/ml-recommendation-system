@@ -14,6 +14,7 @@ from services.api_service.routers.recommendations import (
     router as recommendations_router,
 )
 from services.api_service.routers.root import router as root_router
+from services.api_service.routers.profile import router as profile_router
 from services.recommendations_service.recommendation import RecommendationService
 
 logger = logging.getLogger(__name__)
@@ -59,3 +60,4 @@ app = FastAPI(
 app.include_router(health_router)
 app.include_router(root_router)
 app.include_router(recommendations_router)
+app.include_router(profile_router)
