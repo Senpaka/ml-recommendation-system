@@ -70,7 +70,7 @@ class Recommender:
     def recommend(
         self,
         user_idx: int | None = None,
-        exclude_movies: dict[int, set[int]] | None = None,
+        exclude_ids: set[int] | None = None,
         k: int = 10,
     ) -> list[tuple[int, float]]:
         """
@@ -79,8 +79,7 @@ class Recommender:
 
         Args:
             user_idx (int | None): Внутренний индекс пользователя или None.
-            exclude_movies (dict[int, set[int]] | None): Словарь просмотренных фильмов по внутренним
-                индексам пользователей. Если передан, используется вместо
+            exclude_ids (set[int] | None = None): Множество просмотренных фильмов. Если передан, используется вместо
                 сохранённой истории просмотров.
             k (int): Количество рекомендаций. По умолчанию `k` = 10
 
@@ -98,17 +97,14 @@ class Recommender:
         if self.popularity is None or self.popularity.empty:
             raise ValueError("Popularity recommendations are unavailable.")
 
-        watched_by_user = (
-            self.user_watched if exclude_movies is None else exclude_movies
-        )
+        watched_movies = set() if exclude_ids is None else set(exclude_ids)
 
-        watched_movies = (
-            watched_by_user.get(user_idx, set()) if user_idx is not None else set()
-        )
+        if user_idx is not None:
+            watched_movies.update(self.user_watched.get(user_idx, set()))
 
-        top = self.popularity.loc[~self.popularity.movie_id.isin(watched_movies)].head(
-            k
-        )
+        top = self.popularity.loc[
+            ~self.popularity["movie_id"].isin(watched_movies)
+        ].head(k)
 
         return [
             (int(movie_id), float(score))

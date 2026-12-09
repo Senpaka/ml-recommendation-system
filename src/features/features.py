@@ -1,6 +1,34 @@
 import numpy as np
 import pandas as pd
 
+type HistoryAggregates = tuple[pd.DataFrame, pd.DataFrame, float]
+
+
+def history_aggregates(history: pd.DataFrame) -> HistoryAggregates:
+    """Считает статистику пользователей и фильмов по одной версии истории."""
+    user_agg = (
+        history.groupby("user_id")
+        .agg(
+            user_mean_rating=("rating", "mean"),
+            user_rating_count=("rating", "count"),
+            user_last_interaction=("timestamp", "max"),
+            user_positive_rate=("rating", lambda x: (x >= 4).mean()),
+        )
+        .reset_index()
+    )
+
+    movie_agg = (
+        history.groupby("movie_id")
+        .agg(
+            movie_mean_rating=("rating", "mean"),
+            movie_rating_count=("rating", "count"),
+            movie_positive_rate=("rating", lambda x: (x >= 4).mean()),
+        )
+        .reset_index()
+    )
+
+    return user_agg, movie_agg, float(history["rating"].mean())
+
 
 def build_features(
     candidates: pd.DataFrame,
@@ -8,6 +36,8 @@ def build_features(
     df_users: pd.DataFrame,
     df_movies: pd.DataFrame,
     query_prefix: str = "inference",
+    *,
+    aggregates: HistoryAggregates | None = None,
 ) -> pd.DataFrame:
     """
     Строит дополнительные признаки для таблицы
@@ -37,25 +67,8 @@ def build_features(
 
     data = candidates.copy()
 
-    user_agg = (
-        history.groupby("user_id")
-        .agg(
-            user_mean_rating=("rating", "mean"),
-            user_rating_count=("rating", "count"),
-            user_last_interaction=("timestamp", "max"),
-            user_positive_rate=("rating", lambda x: (x >= 4).mean()),
-        )
-        .reset_index()
-    )
-
-    movie_agg = (
-        history.groupby("movie_id")
-        .agg(
-            movie_mean_rating=("rating", "mean"),
-            movie_rating_count=("rating", "count"),
-            movie_positive_rate=("rating", lambda x: (x >= 4).mean()),
-        )
-        .reset_index()
+    user_agg, movie_agg, mean_rating = (
+        aggregates if aggregates is not None else history_aggregates(history)
     )
 
     data = data.merge(df_users, on="user_id", how="left")
@@ -68,9 +81,7 @@ def build_features(
     data = data.merge(user_agg, on="user_id", how="left")
     data = data.merge(movie_agg, on="movie_id", how="left")
 
-    data["movie_mean_rating"] = data["movie_mean_rating"].fillna(
-        history["rating"].mean()
-    )
+    data["movie_mean_rating"] = data["movie_mean_rating"].fillna(mean_rating)
     data["movie_rating_count"] = data["movie_rating_count"].fillna(0)
     data["movie_positive_rate"] = data["movie_positive_rate"].fillna(0)
 

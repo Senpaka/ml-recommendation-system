@@ -132,7 +132,7 @@ class SimilarityRecommender:
             for neighbor_idx, score in zip(neighbor_ids, neighbor_scores, strict=True):
                 movie_id = self.data.movie_ids[neighbor_idx]
 
-                if movie_id in watched:
+                if score <= 0 or movie_id in watched:
                     continue
 
                 sim_scores[movie_id] = max(sim_scores.get(movie_id, 0), score)

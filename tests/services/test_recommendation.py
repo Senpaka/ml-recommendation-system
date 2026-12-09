@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 import services.recommendations_service.recommendation as service_module
+import src.inference as inference_module
 
 
 @pytest.fixture
@@ -32,8 +33,8 @@ def dependencies(monkeypatch):
     build_features = Mock(return_value=features)
     pool = Mock(return_value=sentinel.pool)
 
-    monkeypatch.setattr(service_module, "build_features", build_features)
-    monkeypatch.setattr(service_module, "Pool", pool)
+    monkeypatch.setattr(inference_module, "build_features", build_features)
+    monkeypatch.setattr(inference_module, "Pool", pool)
 
     return {
         "retrieval": retrieval,
@@ -52,7 +53,9 @@ def service(dependencies):
             "feature_columns": ["feature_a"],
             "cat_features": [],
         },
-        "history": pd.DataFrame(),
+        "history": pd.DataFrame(
+            columns=["user_id", "movie_id", "rating", "timestamp"], dtype=float
+        ),
         "movies": pd.DataFrame(),
         "users": pd.DataFrame(),
     }
@@ -89,13 +92,14 @@ def test_cold_start_returns_popular_without_ranking(service, dependencies):
     retrieval.recommend_popular.assert_called_once_with(
         user_id=999,
         k=2,
+        exclude_ids=None,
     )
 
     retrieval.make_candidates.assert_not_called()
 
     dependencies["build_features"].assert_not_called()
     dependencies["pool"].assert_not_called()
-    dependencies["ranker"].assert_not_called()
+    dependencies["ranker"].predict.assert_not_called()
 
 
 def test_personalized_recommender_are_sorted_and_limited(service, dependencies):
@@ -109,7 +113,7 @@ def test_personalized_recommender_are_sorted_and_limited(service, dependencies):
     retrieval = dependencies["retrieval"]
 
     retrieval.can_personalize.assert_called_once_with(42)
-    retrieval.make_candidates.assert_called_once_with(users=[42])
+    retrieval.make_candidates.assert_called_once_with(users=[42], exclude_by_user={})
     retrieval.recommend_popular.assert_not_called()
 
     dependencies["ranker"].predict.assert_called_once_with(sentinel.pool)
@@ -123,6 +127,7 @@ def test_feature_receive_artifacts_and_pool_uses_metadata(service, dependencies)
     kwargs = build_features.call_args.kwargs
 
     assert kwargs["history"] is service.artifacts["history"]
+    assert kwargs["aggregates"] is service.aggregates
     assert kwargs["df_movies"] is service.artifacts["movies"]
     assert kwargs["df_users"] is service.artifacts["users"]
     assert kwargs["query_prefix"] == "inference"
@@ -171,13 +176,15 @@ def test_empty_popularity_returns_empty(service, dependencies):
 
 
 @pytest.mark.parametrize("as_string", [False, True])
-def test_from_artifacts_loads_existing_directory(tmp_path, monkeypatch, as_string):
-    loader = Mock(return_value=sentinel.artifacts)
+def test_from_artifacts_loads_existing_directory(
+    tmp_path, monkeypatch, as_string, service
+):
+    loader = Mock(return_value=service.artifacts)
     monkeypatch.setattr(service_module, "load_artifacts", loader)
 
     path = str(tmp_path) if as_string else tmp_path
 
     service = service_module.RecommendationService.from_artifacts(path)
 
-    assert service.artifacts is sentinel.artifacts
+    assert service.artifacts is loader.return_value
     loader.assert_called_once_with(str(tmp_path))

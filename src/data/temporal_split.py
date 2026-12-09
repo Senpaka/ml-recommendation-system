@@ -111,3 +111,33 @@ class TemporalSplit:
         test_df = pd.concat(test_part).reset_index(drop=True)
 
         return train_df, test_df
+
+
+def chronological_windows(
+    data: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """
+    Делит общую историю на прошлые оценки, метки для ранжирования и тест.
+
+    Границы выбираются около 64% и 80% взаимодействий. Оценки с одинаковым
+    временем остаются вместе, в каждом окне есть хотя бы одна отметка времени.
+    """
+
+    ordered = data.sort_values("timestamp", kind="stable")
+    timestamps = ordered["timestamp"].to_numpy()
+    unique_times = ordered["timestamp"].drop_duplicates().to_numpy()
+
+    if len(unique_times) < 3:
+        raise ValueError("Training requires at least three distinct timestamps")
+
+    train_start = timestamps[int(len(ordered) * 0.64)]
+    train_start = max(unique_times[1], min(train_start, unique_times[-2]))
+
+    next_time = unique_times[unique_times.searchsorted(train_start, side="right")]
+    test_start = max(timestamps[int(len(ordered) * 0.80)], next_time)
+
+    return (
+        ordered[timestamps < train_start],
+        ordered[(timestamps >= train_start) & (timestamps < test_start)],
+        ordered[timestamps >= test_start],
+    )

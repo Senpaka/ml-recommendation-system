@@ -1,7 +1,18 @@
 import pandas as pd
 import pytest
 
-from src.data.temporal_split import TemporalSplit
+from src.data.temporal_split import TemporalSplit, chronological_windows
+
+
+def test_global_windows_keep_simultaneous_ratings_together():
+    data = pd.DataFrame({"timestamp": [1, 2, 3] * 2 + [2] * 16})
+    history, train_target, test_target = chronological_windows(data)
+
+    assert history.timestamp.max() < train_target.timestamp.min()
+    assert train_target.timestamp.max() < test_target.timestamp.min()
+    assert sorted(pd.concat([history, train_target, test_target]).index) == list(
+        data.index
+    )
 
 
 @pytest.mark.parametrize("method", ["split_to_two", "split_to_three"])

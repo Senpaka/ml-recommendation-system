@@ -4,8 +4,11 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
 from core.logging_config import setup_logging
+from core.settings import get_settings
 from services.api_service.routers.health import router as health_router
 from services.api_service.routers.recommendations import (
     router as recommendations_router,
@@ -22,12 +25,17 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 
     artifacts_path = Path(__file__).resolve().parents[2] / "artifacts" / "current"
 
+    engine = create_engine(get_settings().database_url, pool_pre_ping=True)
+
     logger.info("Loading recommendation artifacts from %s", artifacts_path)
 
     try:
         app.state.recommendation_service = RecommendationService.from_artifacts(
             artifacts_path
         )
+
+        app.state.session_factory = sessionmaker(bind=engine)
+
     except Exception:
         logger.exception("Failed to load recommendation artifactts")
         raise
@@ -37,6 +45,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     try:
         yield
     finally:
+        engine.dispose()
         logger.info("Application is shutting down")
 
 

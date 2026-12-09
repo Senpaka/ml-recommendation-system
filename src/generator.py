@@ -51,7 +51,9 @@ class CandidateGenerator:
         self.similarity_model = similarity_model
         self.popularity_model = popularity_model
 
-    def build_candidates(self, users: np.ndarray) -> pd.DataFrame:
+    def build_candidates(
+        self, users: np.ndarray, exclude_by_user: dict[int, set[int]] | None = None
+    ) -> pd.DataFrame:
         """
         Построение кандидатов
 
@@ -67,6 +69,7 @@ class CandidateGenerator:
         Returns:
             pd.DataFrame: Кандидаты, полученные из трех моделей
         """
+        watched_by_user = exclude_by_user or {}
         rows: list[CandidateFeatures] = []
 
         for user_idx in users:
@@ -79,6 +82,11 @@ class CandidateGenerator:
             self._merge_source_candidates(candidates, als_candidates, "als")
             self._merge_source_candidates(candidates, sim_candidates, "sim")
             self._merge_source_candidates(candidates, pop_candidates, "pop")
+
+            user_id = int(self.data.user_ids[user_idx])
+            for movie_id in watched_by_user.get(user_id, set()):
+                candidates.pop(movie_id, None)
+
             self._append_candidate_rows(user_idx, rows, candidates)
 
         result = pd.DataFrame(rows)

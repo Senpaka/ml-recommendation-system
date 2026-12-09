@@ -1,6 +1,8 @@
 .env
+/docker/postgres/.env
 /datasets
 /notebook/data
+/notebook/artifacts/
 /notebook/catboost_info
 /notebook/als.parquet
 /notebook/catboost_ranker.db

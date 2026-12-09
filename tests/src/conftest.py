@@ -72,8 +72,11 @@ def raw_dataset():
     movies = pd.DataFrame(
         {
             "movie_id": [500 + 13 * i for i in range(24)],
-            "title": [f"Film {i} (2000)" for i in range(24)],
-            "genre": ["Action|Comedy", "Drama"] * 12,
+            "title": [f"Film {i}" for i in range(24)],
+            "release_year": [2000] * 24,
+            "Action": [1, 0] * 12,
+            "Comedy": [1, 0] * 12,
+            "Drama": [0, 1] * 12,
         }
     )
     rows = []

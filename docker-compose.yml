@@ -1,0 +1,60 @@
+services: 
+  postgres:
+    image: postgres:17-alpine3.23
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/dataocker/postgres/init:/docker-entrypoint-ini
+      - ./dtdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  migrate:
+    image: pet-recommendation:local
+    container_name: migrations_service
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: ${DOCKER_DATABASE_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: pet-recommendation:local
+    container_name: api_service
+    build:
+      context: .
+      dockerfile: services/api_service/DOCKERFILE
+    environment:
+      DATABASE_URL: ${DOCKER_DATABASE_URL}
+    ports:
+      - "0.0.0.0:8000:8000"
+    volumes:
+      - ./artifacts/current:/usr/src/app/artifacts/current:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"
+
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    
+volumes:
+  postgres_data:

@@ -93,7 +93,9 @@ class RetrievalPipeline:
 
         return self
 
-    def make_candidates(self, users: Iterable[int]) -> pd.DataFrame:
+    def make_candidates(
+        self, users: Iterable[int], exclude_by_user: dict[int, set[int]] | None = None
+    ) -> pd.DataFrame:
         """
         Формирует кандидатов для указанных пользователей.
 
@@ -126,7 +128,8 @@ class RetrievalPipeline:
             raise ValueError(f"Unknown user IDs: {unknown.head(5).tolist()}")
 
         return self.generator.build_candidates(
-            users=user_indices.to_numpy(dtype=np.intp)
+            users=user_indices.to_numpy(dtype=np.intp),
+            exclude_by_user=exclude_by_user,
         )
 
     def can_personalize(self, user_id: int) -> bool:
@@ -146,6 +149,7 @@ class RetrievalPipeline:
         self,
         user_id: int,
         k: int = 10,
+        exclude_ids: set[int] | None = None,
     ) -> list[tuple[int, float]]:
 
         if k <= 0:
@@ -159,4 +163,5 @@ class RetrievalPipeline:
         return self.popularity_model.recommend(
             user_idx=user_idx,
             k=k,
+            exclude_ids=exclude_ids,
         )
