@@ -51,7 +51,9 @@ def get_movie_titles(session: Session, movie_ids: list[int]) -> dict[int, str]:
     return {movie_id: title for movie_id, title in session.execute(stmt).all()}
 
 
-def get_watched_movies_by_user(session: Session, user_id: int) -> list[tuple[int, str, int]]:
+def get_watched_movies_by_user(
+    session: Session, user_id: int
+) -> list[tuple[int, str, int]]:
     """
     Получение просмотренных фильмов для указанного пользователя.
 
@@ -71,6 +73,5 @@ def get_watched_movies_by_user(session: Session, user_id: int) -> list[tuple[int
     )
 
     return [
-        (movie_id, title, rating)
-        for movie_id, title, rating in session.execute(stmt)
+        (movie_id, title, rating) for movie_id, title, rating in session.execute(stmt)
     ]

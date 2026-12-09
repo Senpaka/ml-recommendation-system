@@ -16,6 +16,7 @@ def root() -> dict[str, str]:
         "docs": "/docs",
     }
 
+
 @router.get("/frontend", include_in_schema=False)
 def frontend() -> FileResponse:
     return FileResponse(PROJECT_ROOT / "frontend" / "index.html")

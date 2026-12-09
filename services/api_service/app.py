@@ -10,11 +10,11 @@ from sqlalchemy.orm import sessionmaker
 from core.logging_config import setup_logging
 from core.settings import get_settings
 from services.api_service.routers.health import router as health_router
+from services.api_service.routers.profile import router as profile_router
 from services.api_service.routers.recommendations import (
     router as recommendations_router,
 )
 from services.api_service.routers.root import router as root_router
-from services.api_service.routers.profile import router as profile_router
 from services.recommendations_service.recommendation import RecommendationService
 
 logger = logging.getLogger(__name__)

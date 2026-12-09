@@ -1,5 +1,5 @@
 import logging
-from typing import Annotated, List
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import Field
@@ -60,7 +60,7 @@ def get_recommendations(
     user_id: Annotated[int, Path(ge=1, le=MAX_USER_ID)],
     session: Annotated[Session, Depends(get_db)],
     k: Annotated[int, Query(ge=1, le=100)] = 10,
-) -> List[RecommendationItem]:
+) -> list[RecommendationItem]:
 
     with session.begin():
         existing_id = session.scalar(select(User.id).where(User.id == user_id))

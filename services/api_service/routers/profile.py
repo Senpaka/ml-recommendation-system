@@ -11,7 +11,6 @@ from core.database.queries import get_watched_movies_by_user
 from services.api_service.dependencies import get_db
 from services.api_service.schemas import WatchedMoviesResponse
 
-
 logger = logging.getLogger(__name__)
 
 MAX_USER_ID = 2**63 - 1
@@ -21,6 +20,7 @@ router = APIRouter(
     prefix="/profile",
     tags=["profile"],
 )
+
 
 @router.get("/{user_id}/history", response_model=list[WatchedMoviesResponse])
 def get_watched_movies(
