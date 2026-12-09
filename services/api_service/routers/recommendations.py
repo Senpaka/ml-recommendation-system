@@ -2,6 +2,7 @@ import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
+from pydantic import Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -13,6 +14,9 @@ from services.recommendations_service.recommendation import RecommendationServic
 
 logger = logging.getLogger(__name__)
 
+MAX_USER_ID = 2**63 - 1
+UserId = Annotated[int, Field(ge=1, le=MAX_USER_ID)]
+
 router = APIRouter(
     prefix="/recommendations",
     tags=["recommendations"],
@@ -22,12 +26,12 @@ router = APIRouter(
 @router.get("/batch")
 def get_batch_recommendations(
     request: Request,
-    user_ids: Annotated[list[int], Query(min_length=1)],
+    user_ids: Annotated[list[UserId], Query(min_length=1, max_length=32)],
     session: Annotated[Session, Depends(get_db)],
     k: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> dict[int, list[dict[str, int | float]]]:
 
-    try:
+    with session.begin():
         existing_ids = list(
             session.scalars(select(User.id).where(User.id.in_(user_ids)))
         )
@@ -43,28 +47,25 @@ def get_batch_recommendations(
 
         watched_by_user = get_users_movies_from_ratings(session, existing_ids)
 
-        service: RecommendationService = request.app.state.recommendation_service
-        return service.recommend_batch(
-            user_ids=existing_ids, k=k, exclude_by_user=watched_by_user
-        )
+    service: RecommendationService = request.app.state.recommendation_service
 
-    except Exception:
-        logger.exception("Failed to get batch recommendations")
-        raise
+    return service.recommend_batch(
+        user_ids=existing_ids, k=k, exclude_by_user=watched_by_user
+    )
 
 
 @router.get("/{user_id}", response_model=list[RecommendationItem])
 def get_recommendations(
     request: Request,
-    user_id: Annotated[int, Path(gt=0)],
+    user_id: Annotated[int, Path(ge=1, le=MAX_USER_ID)],
     session: Annotated[Session, Depends(get_db)],
     k: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> list[dict[str, int | float]]:
 
-    try:
+    with session.begin():
         existing_id = session.scalar(select(User.id).where(User.id == user_id))
 
-        if not existing_id:
+        if existing_id is None:
             logger.warning("User ID %s does not exist", user_id)
             raise HTTPException(status_code=404, detail=f"User {user_id} not found")
 
@@ -72,9 +73,6 @@ def get_recommendations(
             user_id, set()
         )
 
-        service: RecommendationService = request.app.state.recommendation_service
-        return service.recommend(user_id=user_id, k=k, exclude_ids=watched_ids)
+    service: RecommendationService = request.app.state.recommendation_service
 
-    except Exception:
-        logger.exception("Failed to get recommendations for user %s", user_id)
-        raise
+    return service.recommend(user_id=user_id, k=k, exclude_ids=watched_ids)
