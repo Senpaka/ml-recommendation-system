@@ -1,5 +1,5 @@
 import logging
-from typing import Annotated
+from typing import Annotated, List
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import Field
@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.database.models.users import User
-from core.database.queries import get_users_movies_from_ratings
+from core.database.queries import get_movie_titles, get_users_movies_from_ratings
 from services.api_service.dependencies import get_db
 from services.api_service.schemas import RecommendationItem
 from services.recommendations_service.recommendation import RecommendationService
@@ -60,7 +60,7 @@ def get_recommendations(
     user_id: Annotated[int, Path(ge=1, le=MAX_USER_ID)],
     session: Annotated[Session, Depends(get_db)],
     k: Annotated[int, Query(ge=1, le=100)] = 10,
-) -> list[dict[str, int | float]]:
+) -> List[RecommendationItem]:
 
     with session.begin():
         existing_id = session.scalar(select(User.id).where(User.id == user_id))
@@ -75,4 +75,23 @@ def get_recommendations(
 
     service: RecommendationService = request.app.state.recommendation_service
 
-    return service.recommend(user_id=user_id, k=k, exclude_ids=watched_ids)
+    recommendations = service.recommend(user_id=user_id, k=k, exclude_ids=watched_ids)
+
+    movie_ids = [int(item["movie_id"]) for item in recommendations]
+
+    with session.begin():
+        titles = get_movie_titles(session, movie_ids)
+
+    result = []
+
+    for item in recommendations:
+        movie_id = int(item["movie_id"])
+        result.append(
+            RecommendationItem(
+                movie_id=movie_id,
+                score=float(item["score"]),
+                title=titles.get(movie_id),
+            )
+        )
+
+    return result
