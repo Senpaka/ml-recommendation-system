@@ -1,10 +1,12 @@
+from decimal import Decimal, InvalidOperation
+
 import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
 
 from src.data.data import RetrievalData
 
-MAX_VALUE_ID = 2_147_483_647
+MAX_VALUE_ID = 2**63 - 1
 
 # =========================Основной метод препроцессинга=========================
 
@@ -24,7 +26,7 @@ def preprocess_data(
 
 def preprocess_movies(df: pd.DataFrame) -> pd.DataFrame:
     df = _validate_id(df.copy(), "movie_id").dropna(subset=["movie_id"])
-    df = df.astype({"movie_id": "int32", "title": "string"})
+    df = df.astype({"movie_id": "int64", "title": "string"})
     df["title"] = df["title"].fillna("unknown")
 
     df["year"] = df.pop("release_year").astype("Int16")
@@ -42,7 +44,7 @@ def preprocess_users(df: pd.DataFrame) -> pd.DataFrame:
 
     return df.astype(
         {
-            "user_id": "int32",
+            "user_id": "int64",
             "gender": "int8",
             "age_group": "int8",
             "occupation": "int8",
@@ -59,8 +61,8 @@ def preprocess_interactions(df: pd.DataFrame) -> pd.DataFrame:
 
     return df.astype(
         {
-            "user_id": "int32",
-            "movie_id": "int32",
+            "user_id": "int64",
+            "movie_id": "int64",
             "rating": "float32",
             "timestamp": "int64",
         }
@@ -128,13 +130,29 @@ def _interactions_handle_missing(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _validate_id(df: pd.DataFrame, name_id: str) -> pd.DataFrame:
-    ids = pd.to_numeric(df[name_id], errors="coerce")
-
-    valid = ids.notna() & ids.between(1, MAX_VALUE_ID) & ids.mod(1).eq(0)
-
-    df[name_id] = ids.where(valid)
-
+    ids = df[name_id]
+    if pd.api.types.is_integer_dtype(ids.dtype):
+        valid = ids.between(1, MAX_VALUE_ID)
+        df[name_id] = ids.where(valid, 0).astype("Int64").where(valid)
+    else:
+        df[name_id] = pd.array([_parse_id(value) for value in ids], dtype="Int64")
     return df
+
+
+def _parse_id(value: object) -> int | None:
+    if isinstance(value, (float, np.floating)) and abs(value) >= 2**53:
+        return None
+
+    try:
+        number = Decimal(str(value))
+    except InvalidOperation:
+        return None
+
+    if not number.is_finite() or not 1 <= number <= MAX_VALUE_ID:
+        return None
+    if number != number.to_integral_value():
+        return None
+    return int(number)
 
 
 # =========================Методы для Retrieval=========================

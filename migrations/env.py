@@ -2,7 +2,8 @@ from logging.config import fileConfig
 
 from alembic import context
 from dotenv import load_dotenv
-from sqlalchemy import URL, create_engine, pool
+from sqlalchemy import create_engine, pool
+from sqlalchemy.engine import make_url
 
 from core.paths import PROJECT_ROOT
 
@@ -27,14 +28,15 @@ if config.config_file_name is not None:
 # target_metadata = mymodel.Base.metadata
 target_metadata = Base.metadata
 
-DATABASE_URL = URL.create(
-    drivername="postgresql+psycopg",
-    username=os.environ["WEB_APP_USER"],
-    password=os.environ["WEB_APP_PASSWORD"],
-    host="localhost",
-    port=5432,
-    database=os.environ["WEB_APP_DB_NAME"],
-)
+DATABASE_URL = make_url(os.environ["DATABASE_URL"])
+# URL.create(
+#     drivername="postgresql+psycopg",
+#     username=os.environ["WEB_APP_USER"],
+#     password=os.environ["WEB_APP_PASSWORD"],
+#     host="localhost",
+#     port=5432,
+#     database=os.environ["WEB_APP_DB_NAME"],
+# )
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
