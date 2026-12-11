@@ -36,8 +36,6 @@ services:
       DATABASE_URL: ${DOCKER_DATABASE_URL}
     ports:
       - "0.0.0.0:8000:8000"
-    volumes:
-      - ./artifacts/current:/usr/src/app/artifacts/current:ro
     depends_on:
       postgres:
         condition: service_healthy

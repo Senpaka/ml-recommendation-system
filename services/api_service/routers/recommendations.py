@@ -1,16 +1,15 @@
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.database.models.users import User
-from core.database.queries import get_movie_titles, get_users_movies_from_ratings
+from core.database.queries import get_recommendations_for_users
 from services.api_service.dependencies import get_db
 from services.api_service.schemas import RecommendationItem
-from services.recommendations_service.recommendation import RecommendationService
 
 logger = logging.getLogger(__name__)
 
@@ -25,72 +24,64 @@ router = APIRouter(
 
 @router.get("/batch")
 def get_batch_recommendations(
-    request: Request,
     user_ids: Annotated[list[UserId], Query(min_length=1, max_length=32)],
     session: Annotated[Session, Depends(get_db)],
     k: Annotated[int, Query(ge=1, le=100)] = 10,
-) -> dict[int, list[dict[str, int | float]]]:
+) -> dict[int, list[RecommendationItem]]:
 
-    with session.begin():
-        existing_ids = list(
-            session.scalars(select(User.id).where(User.id.in_(user_ids)))
-        )
+    existing_ids = list(session.scalars(select(User.id).where(User.id.in_(user_ids))))
 
-        if not existing_ids:
-            logger.warning("No existing user IDs provided for recommendations")
-            raise HTTPException(status_code=404, detail="No requested users found")
+    if not existing_ids:
+        logger.warning("No existing user IDs provided for recommendations")
+        raise HTTPException(status_code=404, detail="No requested users found")
 
-        missing_ids = set(user_ids) - set(existing_ids)
+    missing_ids = set(user_ids) - set(existing_ids)
 
-        if missing_ids:
-            logger.warning("Some user IDs do not exist: %s", sorted(missing_ids))
+    if missing_ids:
+        logger.warning("Some user IDs do not exist: %s", sorted(missing_ids))
 
-        watched_by_user = get_users_movies_from_ratings(session, existing_ids)
-
-    service: RecommendationService = request.app.state.recommendation_service
-
-    return service.recommend_batch(
-        user_ids=existing_ids, k=k, exclude_by_user=watched_by_user
+    recommendations = get_recommendations_for_users(
+        session=session, user_ids=existing_ids, k=k
     )
+
+    result = {}
+
+    for user_id in existing_ids:
+        items = recommendations.get(user_id, [])
+
+        result[user_id] = [
+            RecommendationItem(movie_id=movie_id, score=score, title=title)
+            for movie_id, score, title in items
+        ]
+
+    return result
 
 
 @router.get("/{user_id}", response_model=list[RecommendationItem])
 def get_recommendations(
-    request: Request,
     user_id: Annotated[int, Path(ge=1, le=MAX_USER_ID)],
     session: Annotated[Session, Depends(get_db)],
     k: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> list[RecommendationItem]:
 
-    with session.begin():
-        existing_id = session.scalar(select(User.id).where(User.id == user_id))
+    existing_id = session.scalar(select(User.id).where(User.id == user_id))
 
-        if existing_id is None:
-            logger.warning("User ID %s does not exist", user_id)
-            raise HTTPException(status_code=404, detail=f"User {user_id} not found")
+    if existing_id is None:
+        logger.warning("User ID %s does not exist", user_id)
+        raise HTTPException(status_code=404, detail=f"User {user_id} not found")
 
-        watched_ids = get_users_movies_from_ratings(session, [user_id]).get(
-            user_id, set()
-        )
-
-    service: RecommendationService = request.app.state.recommendation_service
-
-    recommendations = service.recommend(user_id=user_id, k=k, exclude_ids=watched_ids)
-
-    movie_ids = [int(item["movie_id"]) for item in recommendations]
-
-    with session.begin():
-        titles = get_movie_titles(session, movie_ids)
+    recommendations = get_recommendations_for_users(
+        session=session, user_ids=[user_id], k=k
+    )[user_id]
 
     result = []
 
-    for item in recommendations:
-        movie_id = int(item["movie_id"])
+    for movie_id, score, title in recommendations:
         result.append(
             RecommendationItem(
                 movie_id=movie_id,
-                score=float(item["score"]),
-                title=titles.get(movie_id),
+                score=score,
+                title=title,
             )
         )
 
