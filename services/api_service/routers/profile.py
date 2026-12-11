@@ -27,14 +27,14 @@ def get_watched_movies(
     user_id: UserId,
     session: Annotated[Session, Depends(get_db)],
 ) -> list[WatchedMoviesResponse]:
-    with session.begin():
-        existing_id = session.scalar(select(User.id).where(User.id == user_id))
 
-        if not existing_id:
-            logger.warning("User ID %s does not exist", user_id)
-            raise HTTPException(status_code=404, detail="User not found")
+    existing_id = session.scalar(select(User.id).where(User.id == user_id))
 
-        rows = get_watched_movies_by_user(session, user_id)
+    if not existing_id:
+        logger.warning("User ID %s does not exist", user_id)
+        raise HTTPException(status_code=404, detail="User not found")
+
+    rows = get_watched_movies_by_user(session, user_id)
 
     return [
         WatchedMoviesResponse(movie_id=movie_id, title=title, rating=rating)
