@@ -3,10 +3,17 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-class RecommendationItem(BaseModel):
+class MovieResponse(BaseModel):
     movie_id: int
+    title: str
+    release_year: int | None
+    genres: list[str]
+    average_rating: float | None
+    ratings_count: int
+
+
+class RecommendationItem(MovieResponse):
     score: float
-    title: str | None = None
 
 
 class RecommendationResponse(BaseModel):
@@ -19,7 +26,5 @@ class UserRequest(BaseModel):
     age_group: int | None = None
 
 
-class WatchedMoviesResponse(BaseModel):
-    movie_id: int
-    title: str
+class WatchedMoviesResponse(MovieResponse):
     rating: int | None = None

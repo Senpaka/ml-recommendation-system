@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.database.models.users import User
-from core.database.queries import get_recommendations_for_users
+from core.database.queries import get_movie_metadata, get_recommendations_for_users
 from services.api_service.dependencies import get_db
 from services.api_service.schemas import RecommendationItem
 
@@ -20,6 +20,25 @@ router = APIRouter(
     prefix="/recommendations",
     tags=["recommendations"],
 )
+
+
+def _load_recommendations(
+    session: Session, user_ids: list[int], k: int
+) -> dict[int, list[RecommendationItem]]:
+    rows = get_recommendations_for_users(session, user_ids, k)
+    metadata = get_movie_metadata(
+        session, {movie_id for items in rows.values() for movie_id, _, _ in items}
+    )
+    return {
+        user_id: [
+            RecommendationItem(
+                movie_id=movie_id, score=score, title=title, **metadata[movie_id]
+            )
+            for movie_id, score, title in items
+            if movie_id in metadata
+        ]
+        for user_id, items in rows.items()
+    }
 
 
 @router.get("/batch")
@@ -40,21 +59,7 @@ def get_batch_recommendations(
     if missing_ids:
         logger.warning("Some user IDs do not exist: %s", sorted(missing_ids))
 
-    recommendations = get_recommendations_for_users(
-        session=session, user_ids=existing_ids, k=k
-    )
-
-    result = {}
-
-    for user_id in existing_ids:
-        items = recommendations.get(user_id, [])
-
-        result[user_id] = [
-            RecommendationItem(movie_id=movie_id, score=score, title=title)
-            for movie_id, score, title in items
-        ]
-
-    return result
+    return _load_recommendations(session, existing_ids, k)
 
 
 @router.get("/{user_id}", response_model=list[RecommendationItem])
@@ -70,19 +75,4 @@ def get_recommendations(
         logger.warning("User ID %s does not exist", user_id)
         raise HTTPException(status_code=404, detail=f"User {user_id} not found")
 
-    recommendations = get_recommendations_for_users(
-        session=session, user_ids=[user_id], k=k
-    )[user_id]
-
-    result = []
-
-    for movie_id, score, title in recommendations:
-        result.append(
-            RecommendationItem(
-                movie_id=movie_id,
-                score=score,
-                title=title,
-            )
-        )
-
-    return result
+    return _load_recommendations(session, [user_id], k)[user_id]
