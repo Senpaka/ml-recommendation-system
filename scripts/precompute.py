@@ -1,4 +1,5 @@
 import argparse
+from itertools import batched
 
 from sqlalchemy import create_engine, delete, select
 from sqlalchemy.orm import sessionmaker
@@ -12,12 +13,6 @@ from core.database.queries import (
 from core.paths import ARTIFACTS_DIR
 from core.settings import get_settings
 from services.recommendations_service.recommendation import RecommendationService
-
-
-def batchs(ids, size):
-    for i in range(0, len(ids), size):
-        yield ids[i : i + size]
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train recommendation model")
@@ -44,24 +39,24 @@ if __name__ == "__main__":
         with SessionLocal.begin() as session:
             user_ids = get_users_ids(session=session)
 
-        recommendations = {}
-
-        for i, batch in enumerate(batchs(user_ids, args.batch_size), start=1):
+        for i, batches in enumerate(
+            batched(user_ids, args.batch_size, strict=False), start=1
+        ):
             with SessionLocal.begin() as session:
-                watched_ids = get_users_movies_from_ratings(
-                    session=session, user_ids=batch
+                watched_by_user = get_users_movies_from_ratings(
+                    session=session, user_ids=list(batches)
                 )
 
             batch_recommendations = recommendation_service.recommend_batch(
-                batch, k=args.k, exclude_by_user=watched_ids
+                list(batches), k=args.k, exclude_by_user=watched_by_user
             )
 
             with SessionLocal.begin() as session:
                 session.execute(
-                    delete(Recommendation).where(Recommendation.user_id.in_(batch))
+                    delete(Recommendation).where(Recommendation.user_id.in_(batches))
                 )
 
-                for user_id in batch:
+                for user_id in batches:
                     for position, item in enumerate(
                         batch_recommendations[user_id], start=1
                     ):
@@ -74,7 +69,7 @@ if __name__ == "__main__":
                                 model_version=args.model_version,
                             )
                         )
-            print(f"[batch #{i}] готов: {len(batch)} размер пакета")
+            print(f"[batch #{i}] готов: {len(batches)} размер пакета")
     else:
         user_id = args.user_id
 
