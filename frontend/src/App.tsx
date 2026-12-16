@@ -1,11 +1,10 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link, NavLink, Outlet, useLocation, useNavigate, useOutletContext } from 'react-router'
 import { ArrowRight, ChevronDown, Clapperboard, UserRound, X } from 'lucide-react'
 import { getMovies, type Section } from './api'
 import { Landscape } from './Artwork'
-import MovieCard from './MovieCard'
-
-const sections = { recommendations: 'Подборка', history: 'История оценок' }
+import { MovieGrid } from './MovieCard'
 
 function ProfilePicker({ user, select }: { user: string; select: (id: string) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -51,29 +50,39 @@ function ProfilePicker({ user, select }: { user: string; select: (id: string) =>
 }
 
 export default function App() {
-  const [user, setUser] = useState('demo')
-  const [section, setSection] = useState<Section>('recommendations')
+  const [user, setUser] = useState(() => sessionStorage.getItem('kadr.profile') ?? 'demo')
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const client = useQueryClient()
+
+  return <div className="shell">
+    <header>
+      <Link to="/" className="brand"><Clapperboard size={29} strokeWidth={2.5}/>Кадр</Link>
+      <nav aria-label="Фильмы">
+        <NavLink to="/">Подборка</NavLink>
+        <NavLink to="/history">История оценок</NavLink>
+      </nav>
+      <ProfilePicker user={user} select={id => {
+        if (id === user) void client.invalidateQueries({ queryKey: ['movies', user] })
+        sessionStorage.setItem('kadr.profile', id)
+        setUser(id)
+        if (pathname !== '/history') void navigate('/')
+      }}/>
+    </header>
+    <main><Outlet context={user} /></main>
+  </div>
+}
+
+export function Collection({ section }: { section: Section }) {
+  const user = useOutletContext<string>()
   const history = section === 'history'
   const query = useQuery({
     queryKey: ['movies', user, section],
     queryFn: ({ signal }) => getMovies(user, section, signal),
   })
 
-  return <div className="shell">
-    <header>
-      <div className="brand"><Clapperboard size={29} strokeWidth={2.5}/>Кадр</div>
-      <nav aria-label="Фильмы">
-        {(Object.keys(sections) as Section[]).map(key =>
-          <button key={key} aria-pressed={section === key} onClick={() => setSection(key)}>
-            {sections[key]}
-          </button>)}
-      </nav>
-      <ProfilePicker user={user} select={id => {
-        if (id === user) void query.refetch()
-        setUser(id)
-      }}/>
-    </header>
-    <main>
+  return <>
+      <title>{history ? 'История оценок — Кадр' : 'Кадр — рекомендации фильмов'}</title>
       <section className="hero">
         <Landscape />
         <div className="relative">
@@ -91,11 +100,6 @@ export default function App() {
           <button className="primary" onClick={() => query.refetch()}>Повторить</button>
         </div>
         : !query.data.length ? <p role="status">{history ? 'Пока нет оценок.' : 'Для этого профиля пока нет рекомендаций.'}</p>
-        : <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-8">
-          {query.data.map((movie, index) =>
-            <MovieCard key={movie.movie_id} movie={movie} rank={history ? null : index + 1}/>
-          )}
-        </ol>}
-    </main>
-  </div>
+        : <MovieGrid movies={query.data} demo={user === 'demo'} section={section} />}
+  </>
 }

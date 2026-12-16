@@ -48,8 +48,49 @@ export async function getMovies(
     ? '/api/profile/' + userId + '/history'
     : '/api/recommendations/' + userId + '?k=10'
 
+  return request(path, signal, 'Пользователь не найден. Проверьте ID.')
+}
+
+async function request<T>(path: string, signal: AbortSignal, missing: string): Promise<T> {
   const response = await fetch(path, { signal })
-  if (response.status === 404) throw new Error('Пользователь не найден. Проверьте ID.')
-  if (!response.ok) throw new Error('Не удалось получить данные. Проверьте, запущен ли API.')
+  if (response.status === 404) throw new Error(missing)
+  if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('Не удалось получить данные. Проверьте подключение к API.')
+  }
   return response.json()
+}
+
+export type MovieDetails = Movie & { rating_dist: number[] }
+
+async function demoCatalog(signal: AbortSignal) {
+  const lists = await Promise.all([
+    getMovies('demo', 'recommendations', signal),
+    getMovies('demo', 'history', signal),
+  ])
+  return lists.flat()
+}
+
+export async function getMovie(id: string, demoMode: boolean, signal: AbortSignal): Promise<MovieDetails> {
+  const missing = 'Фильм не найден.'
+  if (!demoMode) return request('/api/movies/' + id, signal, missing)
+  const movie = (await demoCatalog(signal)).find(item => item.movie_id === Number(id))
+  if (!movie) throw new Error(missing)
+
+  // В деморежиме подбираем целые частоты, сохраняя общее число и среднюю оценку.
+  const n = movie.ratings_count
+  const [one, two, three] = [0.01, 0.02, 0.09].map(share => Math.round(n * share))
+  const five = Math.round(n * ((movie.average_rating ?? 4) - 4)) + 3 * one + 2 * two + three
+  const four = n - one - two - three - five
+  return { ...movie, rating_dist: [one, two, three, four, five] }
+}
+
+export async function getSimilar(movie: Movie, demoMode: boolean, signal: AbortSignal): Promise<Movie[]> {
+  if (!demoMode) {
+    return request('/api/movies/' + movie.movie_id + '/similar?k=10', signal, 'Фильм не найден.')
+  }
+  const overlap = (item: Movie) => item.genres.filter(g => movie.genres.includes(g)).length
+  return (await demoCatalog(signal))
+    .filter(item => item.movie_id !== movie.movie_id && overlap(item) > 0)
+    .sort((a, b) => overlap(b) - overlap(a))
+    .slice(0, 5)
 }
