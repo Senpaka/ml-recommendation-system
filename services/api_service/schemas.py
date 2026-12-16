@@ -28,3 +28,15 @@ class UserRequest(BaseModel):
 
 class WatchedMoviesResponse(MovieResponse):
     rating: int | None = None
+
+
+class MovieInfoResponse(MovieResponse):
+    rating_dist: list[int] = Field(
+        min_length=5,
+        max_length=5,
+    )
+
+
+class SimilarMovieResponse(MovieResponse):
+    position: int
+    similarity: float

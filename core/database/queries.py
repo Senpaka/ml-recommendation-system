@@ -1,12 +1,26 @@
 from typing import TypedDict
 
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
+from core.database.models.movie_similarities import MovieSimilarity
 from core.database.models.movies import Genre, Movie
 from core.database.models.rating import Rating
 from core.database.models.recommendation import Recommendation
 from core.database.models.users import User
+
+
+class MovieMetadata(TypedDict):
+    release_year: int | None
+    genres: list[str]
+    average_rating: float | None
+    ratings_count: int
+
+
+class MovieInfo(MovieMetadata):
+    movie_id: int
+    title: str
+    rating_dist: list[int]
 
 
 def get_users_movies_from_ratings(
@@ -55,13 +69,6 @@ def get_movie_titles(session: Session, movie_ids: list[int]) -> dict[int, str]:
     return {movie_id: title for movie_id, title in session.execute(stmt).all()}
 
 
-class MovieMetadata(TypedDict):
-    release_year: int | None
-    genres: list[str]
-    average_rating: float | None
-    ratings_count: int
-
-
 def get_movie_metadata(
     session: Session, movie_ids: set[int]
 ) -> dict[int, MovieMetadata]:
@@ -69,7 +76,6 @@ def get_movie_metadata(
     if not movie_ids:
         return {}
 
-    # Считаем оценки до присоединения жанров, иначе каждый жанр умножит число строк.
     stats = (
         select(
             Rating.movie_id,
@@ -176,6 +182,75 @@ def get_recommendations_for_users(
 
 
 def get_users_ids(session: Session) -> list[int]:
-    stmt = select(User.id).distinct().order_by(User.id)
+    stmt = select(User.id).order_by(User.id)
 
     return list(session.scalars(stmt))
+
+
+def get_movie_ids(session: Session) -> list[int]:
+    stmt = select(Movie.id).order_by(Movie.id)
+
+    return list(session.scalars(stmt))
+
+
+def get_similar_movies(
+    session: Session, movie_id: int, k: int = 10
+) -> list[tuple[int, int, float, str]]:
+    stmt = (
+        select(
+            MovieSimilarity.similar_movie_id,
+            MovieSimilarity.position,
+            MovieSimilarity.similarity,
+            Movie.title,
+        )
+        .select_from(Movie)
+        .join(MovieSimilarity, MovieSimilarity.similar_movie_id == Movie.id)
+        .where(MovieSimilarity.movie_id == movie_id)
+        .order_by(MovieSimilarity.position)
+        .limit(k)
+    )
+
+    return [
+        (similar_movie_id, position, similarity, title)
+        for similar_movie_id, position, similarity, title in session.execute(stmt)
+    ]
+
+
+def get_movie_info(session: Session, movie_id: int) -> MovieInfo | None:
+
+    dist = (
+        select(Rating.rating, func.count(Rating.rating))
+        .where(Rating.movie_id == movie_id)
+        .group_by(Rating.rating)
+    )
+
+    stmt = select(Movie).where(Movie.id == movie_id).options(joinedload(Movie.genres))
+
+    movie = session.scalars(stmt).unique().one_or_none()
+
+    if movie is None:
+        return None
+
+    genres = [genre.name for genre in movie.genres]
+
+    rating_dist = [0] * 5
+
+    for rating, count in session.execute(dist):
+        rating_dist[rating - 1] = count
+
+    rating_count = sum(rating_dist)
+    rating_sum = sum(
+        rating * count for rating, count in enumerate(rating_dist, start=1)
+    )
+
+    rating_avg = rating_sum / rating_count if rating_count else None
+
+    return {
+        "movie_id": movie_id,
+        "title": movie.title,
+        "release_year": movie.release_year,
+        "genres": genres,
+        "average_rating": rating_avg,
+        "ratings_count": rating_count,
+        "rating_dist": rating_dist,
+    }

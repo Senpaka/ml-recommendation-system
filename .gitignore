@@ -28,3 +28,6 @@ ENV/
 .idea/
 .DS_Store
 Thumbs.db
+
+AGENTS.md
+LEARNING.md
