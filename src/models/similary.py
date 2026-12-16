@@ -140,3 +140,20 @@ class SimilarityRecommender:
         sim_top = sorted(sim_scores.items(), key=lambda x: x[1], reverse=True)[:k]
 
         return sim_top
+
+    def similar_movies(self, movie_id: int, k: int = 5) -> list[tuple[int, float]]:
+        if k <= 0:
+            raise ValueError("k must be positive.")
+
+        movie_idx = self.data.movie_to_idx.get(movie_id)
+
+        if movie_idx is None:
+            return []
+
+        neighbor_ids, neighbor_scores = self.neighbors[movie_idx]
+
+        return [
+            (int(self.data.movie_ids[neighbor_idx]), float(score))
+            for neighbor_idx, score in zip(neighbor_ids, neighbor_scores, strict=True)
+            if score > 0
+        ][:k]
