@@ -2,16 +2,13 @@ import argparse
 from itertools import batched
 
 import joblib
-from sqlalchemy import create_engine, delete, insert, select
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import delete, insert, select
 
 from core.database.models.movie_similarities import MovieSimilarity
 from core.database.models.movies import Movie
-from core.database.queries import (
-    get_movie_ids,
-)
+from core.database.repositories.movie import MovieRepository
+from core.database.session import LocalSession
 from core.paths import ARTIFACTS_DIR
-from core.settings import get_settings
 from src.retrieval import RetrievalPipeline
 
 if __name__ == "__main__":
@@ -31,9 +28,6 @@ if __name__ == "__main__":
     if args.movie_id is not None and args.movie_id <= 0:
         parser.error("Movie id must be positive")
 
-    engine = create_engine(get_settings().database_url, pool_pre_ping=True)
-    SessionLocal = sessionmaker(bind=engine)
-
     artifacts_path = ARTIFACTS_DIR / args.model_version
 
     retrieval: RetrievalPipeline = joblib.load(artifacts_path / "retrieval.joblib")
@@ -44,9 +38,10 @@ if __name__ == "__main__":
             f"K must be less than or equal to k_neighbors={similarity_model.k_neighbors}"
         )
 
-    with SessionLocal.begin() as session:
+    with LocalSession.begin() as session:
+        repository = MovieRepository(session=session)
         if args.all:
-            movie_ids = get_movie_ids(session=session)
+            movie_ids = repository.get_movie_ids()
         else:
             existing_id = session.scalar(
                 select(Movie.id).where(Movie.id == args.movie_id)
@@ -78,7 +73,7 @@ if __name__ == "__main__":
                 )
             )
 
-        with SessionLocal.begin() as session:
+        with LocalSession.begin() as session:
             session.execute(
                 delete(MovieSimilarity).where(MovieSimilarity.movie_id.in_(batch))
             )

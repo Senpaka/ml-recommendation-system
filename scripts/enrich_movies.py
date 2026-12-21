@@ -3,14 +3,9 @@ from itertools import batched
 from typing import Any
 
 from requests.exceptions import HTTPError
-from sqlalchemy import create_engine, func
-from sqlalchemy.dialects.postgresql import insert
-from sqlalchemy.orm import Session, sessionmaker
 
-from core.database.models.movie_metadata import MovieMetadata, TrailerLinks
-from core.database.models.movie_translations import MovieTranslation
-from core.database.queries import get_loaded_metadata, get_tmdb_ids
-from core.settings import get_settings
+from core.database.repositories.metadata import MetadataRepository
+from core.database.session import LocalSession
 from services.metadata_service.schemas import MovieDetailsResult
 from services.metadata_service.tmdb_client import TMDBClient
 
@@ -95,140 +90,12 @@ def prepare_translations_rows(details: MovieDetailsResult) -> list[dict[str, Any
         data["language"] = language
         data["poster_path"] = None
         data["title"] = (
-            translation.data.title
-            or details.original_title
-            or details.title
+            translation.data.title or details.original_title or details.title
         )
 
         result.append(data)
 
     return result
-
-
-def upsert_metadata(session: Session, metadata_rows: list[dict[str, Any]]) -> None:
-    if not metadata_rows:
-        return
-
-    stmt = insert(MovieMetadata).values(metadata_rows)
-
-    stmt = stmt.on_conflict_do_update(
-        index_elements=[MovieMetadata.tmdb_id],
-        set_={
-            "backdrop_path": func.coalesce(
-                stmt.excluded.backdrop_path,
-                MovieMetadata.backdrop_path,
-            ),
-            "original_title": func.coalesce(
-                stmt.excluded.original_title,
-                MovieMetadata.original_title,
-            ),
-            "popularity": func.coalesce(
-                stmt.excluded.popularity,
-                MovieMetadata.popularity,
-            ),
-            "release_date": func.coalesce(
-                stmt.excluded.release_date,
-                MovieMetadata.release_date,
-            ),
-            "runtime": func.coalesce(
-                stmt.excluded.runtime,
-                MovieMetadata.runtime,
-            ),
-            "status": func.coalesce(
-                stmt.excluded.status,
-                MovieMetadata.status,
-            ),
-            "vote_average": func.coalesce(
-                stmt.excluded.vote_average,
-                MovieMetadata.vote_average,
-            ),
-            "vote_count": func.coalesce(
-                stmt.excluded.vote_count,
-                MovieMetadata.vote_count,
-            ),
-            "updated_at": func.now(),
-        },
-    )
-
-    session.execute(stmt)
-
-
-def upsert_trailers(session: Session, trailers_rows: list[dict[str, Any]]) -> None:
-    if not trailer_rows:
-        return
-
-    stmt = insert(TrailerLinks).values(trailers_rows)
-
-    stmt = stmt.on_conflict_do_update(
-        index_elements=[TrailerLinks.tmdb_id, TrailerLinks.site, TrailerLinks.key],
-        set_={
-            "iso_639_1": func.coalesce(
-                stmt.excluded.iso_639_1,
-                TrailerLinks.iso_639_1,
-            ),
-            "name": func.coalesce(
-                stmt.excluded.name,
-                TrailerLinks.name,
-            ),
-            "key": func.coalesce(
-                stmt.excluded.key,
-                TrailerLinks.key,
-            ),
-            "site": func.coalesce(
-                stmt.excluded.site,
-                TrailerLinks.site,
-            ),
-            "size": func.coalesce(
-                stmt.excluded.size,
-                TrailerLinks.size,
-            ),
-            "type": func.coalesce(
-                stmt.excluded.type,
-                TrailerLinks.type,
-            ),
-            "official": func.coalesce(
-                stmt.excluded.official,
-                TrailerLinks.official,
-            ),
-            "published_at": func.coalesce(
-                stmt.excluded.published_at,
-                TrailerLinks.published_at,
-            ),
-        },
-    )
-
-    session.execute(stmt)
-
-
-def upsert_translations(session: Session, languages_rows: list[dict[str, Any]]) -> None:
-    if not languages_rows:
-        return
-
-    stmt = insert(MovieTranslation).values(languages_rows)
-
-    stmt = stmt.on_conflict_do_update(
-        index_elements=[MovieTranslation.tmdb_id, MovieTranslation.language],
-        set_={
-            "title": func.coalesce(
-                stmt.excluded.title,
-                MovieTranslation.title,
-            ),
-            "overview": func.coalesce(
-                stmt.excluded.overview,
-                MovieTranslation.overview,
-            ),
-            "tagline": func.coalesce(
-                stmt.excluded.tagline,
-                MovieTranslation.tagline,
-            ),
-            "poster_path": func.coalesce(
-                stmt.excluded.poster_path,
-                MovieTranslation.poster_path,
-            ),
-        },
-    )
-
-    session.execute(stmt)
 
 
 if __name__ == "__main__":
@@ -247,16 +114,14 @@ if __name__ == "__main__":
     if args.limit is not None and args.limit <= 0:
         parser.error("--limit must be positive")
 
-    engine = create_engine(get_settings().database_url, pool_pre_ping=True)
-    SessionLocal = sessionmaker(bind=engine)
-
     loaded_movies = []
 
-    with SessionLocal.begin() as session:
+    with LocalSession.begin() as session:
+        repository = MetadataRepository(session=session)
         if not args.update:
-            loaded_movies = get_loaded_metadata(session=session)
+            loaded_movies = repository.get_loaded_metadata()
 
-        tmdb_ids = get_tmdb_ids(session=session, loaded=loaded_movies)
+        tmdb_ids = repository.get_tmdb_ids(loaded=loaded_movies)
 
     if args.limit:
         tmdb_ids = tmdb_ids[: args.limit]
@@ -282,10 +147,11 @@ if __name__ == "__main__":
                 trailer_rows.extend(prepare_trailer_rows(details=details))
                 translation_rows.extend(prepare_translations_rows(details=details))
 
-            with SessionLocal.begin() as session:
-                upsert_metadata(session=session, metadata_rows=metadata_rows)
-                upsert_translations(session=session, languages_rows=translation_rows)
-                upsert_trailers(session=session, trailers_rows=trailer_rows)
+            with LocalSession.begin() as session:
+                repository = MetadataRepository(session=session)
+                repository.upsert_metadata(metadata_rows=metadata_rows)
+                repository.upsert_translations(languages_rows=translation_rows)
+                repository.upsert_trailers(trailers_rows=trailer_rows)
 
             print(
                 f"[batch #{i}] готов: movies={len(metadata_rows)} trailers={len(trailer_rows)}"
