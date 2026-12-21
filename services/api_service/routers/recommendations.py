@@ -7,7 +7,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.database.models.users import User
-from core.database.queries import get_movie_metadata, get_recommendations_for_users
+from core.database.repositories.movie import MovieRepository
+from core.database.repositories.recommendation import RecommendationRepository
 from services.api_service.dependencies import get_db
 from services.api_service.schemas import RecommendationItem
 
@@ -23,11 +24,15 @@ router = APIRouter(
 
 
 def _load_recommendations(
-    session: Session, user_ids: list[int], k: int
+    recommendation_repository: RecommendationRepository,
+    movie_repository: MovieRepository,
+    user_ids: list[int],
+    k: int,
 ) -> dict[int, list[RecommendationItem]]:
-    rows = get_recommendations_for_users(session, user_ids, k)
-    metadata = get_movie_metadata(
-        session, {movie_id for items in rows.values() for movie_id, _, _ in items}
+
+    rows = recommendation_repository.get_recommendations_for_users(user_ids, k)
+    metadata = movie_repository.get_movie_metadata(
+        {movie_id for items in rows.values() for movie_id, _, _ in items}
     )
     return {
         user_id: [
@@ -59,7 +64,12 @@ def get_batch_recommendations(
     if missing_ids:
         logger.warning("Some user IDs do not exist: %s", sorted(missing_ids))
 
-    return _load_recommendations(session, existing_ids, k)
+    recommendation_repository = RecommendationRepository(session=session)
+    movie_repository = MovieRepository(session=session)
+
+    return _load_recommendations(
+        recommendation_repository, movie_repository, existing_ids, k
+    )
 
 
 @router.get("/{user_id}", response_model=list[RecommendationItem])
@@ -75,4 +85,6 @@ def get_recommendations(
         logger.warning("User ID %s does not exist", user_id)
         raise HTTPException(status_code=404, detail=f"User {user_id} not found")
 
-    return _load_recommendations(session, [user_id], k)[user_id]
+    return _load_recommendations(
+        RecommendationRepository(session), MovieRepository(session), [user_id], k
+    )[user_id]
