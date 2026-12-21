@@ -77,7 +77,6 @@ if __name__ == "__main__":
         if not movies.results:
             print("TMDB не нашел фильмов по запросу")
         else:
-
             movie_id = movies.results[0].id
             details = client.get_movie_details(movie_id)
 

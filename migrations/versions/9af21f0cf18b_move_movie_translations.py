@@ -54,7 +54,9 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     # The old schema cannot store additional locales or taglines.
-    op.execute("LOCK TABLE movie_metadata, movie_translations IN SHARE ROW EXCLUSIVE MODE")
+    op.execute(
+        "LOCK TABLE movie_metadata, movie_translations IN SHARE ROW EXCLUSIVE MODE"
+    )
     op.execute(
         """
         DO $$

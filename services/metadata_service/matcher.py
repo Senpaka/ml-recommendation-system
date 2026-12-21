@@ -32,7 +32,6 @@ class MovieMatcher:
         results = []
 
         for movie in candidates:
-
             tmdb_year = None if movie.release_date is None else movie.release_date.year
             tmdb_title = self.normalize_title(movie.title)
 
