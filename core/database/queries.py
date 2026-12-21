@@ -3,6 +3,8 @@ from typing import TypedDict
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
+from core.database.models.movie_links import MovieLinks
+from core.database.models.movie_metadata import MovieMetadata
 from core.database.models.movie_similarities import MovieSimilarity
 from core.database.models.movies import Genre, Movie
 from core.database.models.rating import Rating
@@ -10,14 +12,14 @@ from core.database.models.recommendation import Recommendation
 from core.database.models.users import User
 
 
-class MovieMetadata(TypedDict):
+class MovieMetadataType(TypedDict):
     release_year: int | None
     genres: list[str]
     average_rating: float | None
     ratings_count: int
 
 
-class MovieInfo(MovieMetadata):
+class MovieInfo(MovieMetadataType):
     movie_id: int
     title: str
     rating_dist: list[int]
@@ -71,7 +73,7 @@ def get_movie_titles(session: Session, movie_ids: list[int]) -> dict[int, str]:
 
 def get_movie_metadata(
     session: Session, movie_ids: set[int]
-) -> dict[int, MovieMetadata]:
+) -> dict[int, MovieMetadataType]:
     """Загружаем данные сразу для всей выдачи, включая пакетные запросы."""
     if not movie_ids:
         return {}
@@ -93,10 +95,10 @@ def get_movie_metadata(
         .where(Movie.id.in_(movie_ids))
         .order_by(Movie.id, Genre.name)
     )
-    result: dict[int, MovieMetadata] = {}
+    result: dict[int, MovieMetadataType] = {}
     for movie_id, year, genre, average, total in session.execute(stmt):
         if movie_id not in result:
-            result[movie_id] = MovieMetadata(
+            result[movie_id] = MovieMetadataType(
                 release_year=year,
                 genres=[],
                 average_rating=float(average) if average is not None else None,
@@ -254,3 +256,22 @@ def get_movie_info(session: Session, movie_id: int) -> MovieInfo | None:
         "ratings_count": rating_count,
         "rating_dist": rating_dist,
     }
+
+
+def get_tmdb_ids(session: Session, loaded: list[int]) -> list[int]:
+    stmt = (
+        select(MovieLinks.tmdb_id)
+        .distinct()
+        .order_by(MovieLinks.tmdb_id)
+    )
+
+    if loaded:
+        stmt = stmt.where(MovieLinks.tmdb_id.notin_(loaded))
+
+    return list(session.scalars(stmt))
+
+
+def get_loaded_metadata(session: Session) -> list[int]:
+    stmt = select(MovieMetadata.tmdb_id)
+
+    return list(session.scalars(stmt))
