@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.database.models.users import User
-from core.database.queries import get_movie_metadata, get_watched_movies_by_user
+from core.database.repositories.movie import MovieRepository
 from services.api_service.dependencies import get_db
 from services.api_service.schemas import WatchedMoviesResponse
 
@@ -34,8 +34,10 @@ def get_watched_movies(
         logger.warning("User ID %s does not exist", user_id)
         raise HTTPException(status_code=404, detail="User not found")
 
-    rows = get_watched_movies_by_user(session, user_id)
-    metadata = get_movie_metadata(session, {row[0] for row in rows})
+    repository = MovieRepository(session=session)
+
+    rows = repository.get_watched_movies_by_user(user_id)
+    metadata = repository.get_movie_metadata({row[0] for row in rows})
 
     return [
         WatchedMoviesResponse(

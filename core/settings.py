@@ -8,6 +8,7 @@ from core.paths import PROJECT_ROOT
 
 class Settings(BaseSettings):
     database_url: str = Field(..., alias="DATABASE_URL")
+    tmdb_access_token: str | None = Field(default=None, alias="TMDB_ACCESS_TOKEN")
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
