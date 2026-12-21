@@ -48,7 +48,7 @@ class TMDBClient:
     def get_movie_details(self, tmdb_id: int) -> MovieDetailsResult:
 
         params = {
-            "append_to_response": "videos",
+            "append_to_response": "videos,translations",
             "language": "en-US",
         }
 
@@ -72,12 +72,11 @@ class TMDBClient:
 
 if __name__ == "__main__":
     with TMDBClient() as client:
-        movies = client.search_movie("Rings", 1978)
+        movies = client.search_movie("Toy", 1995)
 
         if not movies.results:
             print("TMDB не нашел фильмов по запросу")
         else:
-            print(movies)
 
             movie_id = movies.results[0].id
             details = client.get_movie_details(movie_id)

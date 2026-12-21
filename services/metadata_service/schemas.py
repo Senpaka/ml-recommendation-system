@@ -68,6 +68,32 @@ class SpokenLanguage(BaseModel):
     name: str = Field(description="Название языка на самом языке")
 
 
+class TranslationData(BaseModel):
+    homepage: str | None = Field(description="")
+    overview: str | None = Field(description="")
+    tagline: str | None = Field(description="")
+    title: str | None = Field(description="")
+
+    @field_validator("homepage", "overview", "tagline", "title", mode="before")
+    @classmethod
+    def validate_date(cls, value: object) -> object:
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return None
+        return value
+
+
+class MovieTranslationItem(BaseModel):
+    iso_639_1: str = Field(description="")
+    iso_3166_1: str = Field(description="")
+    name: str = Field(description="")
+    english_name: str = Field(description="")
+    data: TranslationData
+
+
+class MovieTranslationsResponse(BaseModel):
+    translations: list[MovieTranslationItem] = Field(alias="translations")
+
+
 class MovieDetailsResult(BaseModel):
     adult: bool = Field(description="Отмечен ли фильм в TMDB как контент для взрослых")
     backdrop_path: str | None = Field(
@@ -110,6 +136,7 @@ class MovieDetailsResult(BaseModel):
         description="Подборка роликов из запроса с append_to_response=videos",
         default=None,
     )
+    translations: MovieTranslationsResponse | None = None
 
     @field_validator("release_date", "overview", mode="before")
     @classmethod
