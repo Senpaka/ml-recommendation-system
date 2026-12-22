@@ -2,6 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+Language = Literal["ru-RU", "en-US"]
+
 
 class MovieResponse(BaseModel):
     movie_id: int
@@ -10,6 +12,8 @@ class MovieResponse(BaseModel):
     genres: list[str]
     average_rating: float | None
     ratings_count: int
+    original_title: str | None
+    poster_path: str | None
 
 
 class RecommendationItem(MovieResponse):
@@ -35,6 +39,15 @@ class MovieInfoResponse(MovieResponse):
         min_length=5,
         max_length=5,
     )
+    overview: str | None
+    tagline: str | None
+    backdrop_path: str | None
+    runtime: int | None
+    tmdb_id: int | None
+    imdb_id: str | None
+    tmdb_vote_average: float | None
+    tmdb_vote_count: int | None
+    trailer_key: str | None
 
 
 class SimilarMovieResponse(MovieResponse):

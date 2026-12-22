@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from core.database.models.users import User
 from core.database.repositories.movie import MovieRepository
 from services.api_service.dependencies import get_db
-from services.api_service.schemas import WatchedMoviesResponse
+from services.api_service.schemas import Language, WatchedMoviesResponse
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +26,7 @@ router = APIRouter(
 def get_watched_movies(
     user_id: UserId,
     session: Annotated[Session, Depends(get_db)],
+    language: Language = "ru-RU",
 ) -> list[WatchedMoviesResponse]:
 
     existing_id = session.scalar(select(User.id).where(User.id == user_id))
@@ -37,12 +38,10 @@ def get_watched_movies(
     repository = MovieRepository(session=session)
 
     rows = repository.get_watched_movies_by_user(user_id)
-    metadata = repository.get_movie_metadata({row[0] for row in rows})
+    metadata = repository.get_movie_metadata({row[0] for row in rows}, language)
 
     return [
-        WatchedMoviesResponse(
-            movie_id=movie_id, title=title, rating=rating, **metadata[movie_id]
-        )
-        for movie_id, title, rating in rows
+        WatchedMoviesResponse(movie_id=movie_id, rating=rating, **metadata[movie_id])
+        for movie_id, _, rating in rows
         if movie_id in metadata
     ]

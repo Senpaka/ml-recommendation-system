@@ -10,6 +10,7 @@ from core.database.repositories.movie import MovieRepository
 from core.database.repositories.recommendation import RecommendationRepository
 from services.api_service.dependencies import get_db
 from services.api_service.schemas import (
+    Language,
     MovieInfoResponse,
     SimilarMovieResponse,
 )
@@ -32,10 +33,11 @@ router = APIRouter(
 def get_info(
     movie_id: MovieID,
     session: Annotated[Session, Depends(get_db)],
+    language: Language = "ru-RU",
 ) -> MovieInfoResponse:
 
     repository = MovieRepository(session=session)
-    info = repository.get_movie_info(movie_id=movie_id)
+    info = repository.get_movie_info(movie_id=movie_id, language=language)
 
     if info is None:
         logger.warning("Movie ID %s does not exist", movie_id)
@@ -48,6 +50,7 @@ def get_info(
 def get_similar(
     movie_id: MovieID,
     session: Annotated[Session, Depends(get_db)],
+    language: Language = "ru-RU",
     k: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> list[SimilarMovieResponse]:
 
@@ -66,7 +69,7 @@ def get_similar(
     )
 
     metadata = movie_repository.get_movie_metadata(
-        movie_ids={item[0] for item in similar_movies}
+        movie_ids={item[0] for item in similar_movies}, language=language
     )
 
     return [
@@ -74,8 +77,7 @@ def get_similar(
             movie_id=sim_movie_id,
             similarity=similarity,
             position=position,
-            title=title,
             **metadata[sim_movie_id],
         )
-        for sim_movie_id, position, similarity, title in similar_movies
+        for sim_movie_id, position, similarity, _ in similar_movies
     ]
