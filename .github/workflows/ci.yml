@@ -43,3 +43,12 @@ jobs:
 
       - name: Tests
         run: poetry run python -m pytest tests -q
+
+  frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build frontend Docker image
+        run: docker build -t frontend-ci ./frontend
