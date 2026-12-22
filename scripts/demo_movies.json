@@ -1,0 +1,1445 @@
+{
+  "animation": [
+    {
+      "tmdb_id": 862,
+      "title": "Toy Story",
+      "ru": "История игрушек",
+      "imdb_id": "tt0114709",
+      "original_title": "Toy Story",
+      "runtime": 81,
+      "backdrop_path": "/8AqWECiUHnz1Crj69uB9vhiK9Le.jpg",
+      "release_date": "1995-11-22",
+      "status": "Released",
+      "popularity": 27.0917,
+      "vote_average": 7.991,
+      "vote_count": 21019,
+      "poster_path": "/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Comedy"
+      ],
+      "trailer": {
+        "key": "CxwTLktovTU",
+        "name": "Original Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2019-11-08T18:00:03"
+      },
+      "overview_ru": "Любимая игрушка Энди боится уступить место космическому рейнджеру.",
+      "overview_en": "Andy's favorite toy fears losing his place to a space ranger."
+    },
+    {
+      "tmdb_id": 8587,
+      "title": "The Lion King",
+      "ru": "Король Лев",
+      "imdb_id": "tt0110357",
+      "original_title": "The Lion King",
+      "runtime": 89,
+      "backdrop_path": "/wXsQvli6tWqja51pYxXNG1LFIGV.jpg",
+      "release_date": "1994-06-15",
+      "status": "Released",
+      "popularity": 22.4433,
+      "vote_average": 8.249,
+      "vote_count": 20591,
+      "poster_path": "/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Musical"
+      ],
+      "trailer": {
+        "key": "lFzVJEksoDY",
+        "name": "Original Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2019-11-08T17:00:10"
+      },
+      "overview_ru": "Юный лев возвращается в родные земли, где правит его дядя.",
+      "overview_en": "A young lion returns to the kingdom his uncle rules."
+    },
+    {
+      "tmdb_id": 812,
+      "title": "Aladdin",
+      "ru": "Аладдин",
+      "imdb_id": "tt0103639",
+      "original_title": "Aladdin",
+      "runtime": 91,
+      "backdrop_path": "/nenJjvfe2Eq8uBMXFJnWj5mw4bi.jpg",
+      "release_date": "1992-11-25",
+      "status": "Released",
+      "popularity": 14.3731,
+      "vote_average": 7.7,
+      "vote_count": 12493,
+      "poster_path": "/eLFfl7vS8dkeG1hKp5mwbm37V83.jpg",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Comedy",
+        "Musical"
+      ],
+      "trailer": {
+        "key": "XBrfbWtmvWs",
+        "name": "Original theatrical trailer [FTD-0239]",
+        "official": false,
+        "size": 1080,
+        "published_at": "2020-11-25T06:00:04"
+      },
+      "overview_ru": "Уличный вор находит лампу и пробует жить под видом принца.",
+      "overview_en": "A street thief finds a lamp and tries life as a prince."
+    },
+    {
+      "tmdb_id": 10020,
+      "title": "Beauty and the Beast",
+      "ru": "Красавица и Чудовище",
+      "imdb_id": "tt0101414",
+      "original_title": "Beauty and the Beast",
+      "runtime": 84,
+      "backdrop_path": "/fW4ZCoEZRBqLAJGFQ2g5AdAfPQR.jpg",
+      "release_date": "1991-10-22",
+      "status": "Released",
+      "popularity": 16.9803,
+      "vote_average": 7.725,
+      "vote_count": 11137,
+      "poster_path": "/hUJ0UvQ5tgE2Z9WpfuduVSdiCiU.jpg",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Musical"
+      ],
+      "trailer": {
+        "key": "UUVpyeS_fVw",
+        "name": "3D Re-Release Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2012-04-24T14:28:12"
+      },
+      "overview_ru": "Белль остаётся в заколдованном замке ради спасения отца.",
+      "overview_en": "Belle stays in an enchanted castle to save her father."
+    },
+    {
+      "tmdb_id": 10674,
+      "title": "Mulan",
+      "ru": "Мулан",
+      "imdb_id": "tt0120762",
+      "original_title": "Mulan",
+      "runtime": 88,
+      "backdrop_path": "/mUYV0ZdsDEliGaQahcQH1F3grsP.jpg",
+      "release_date": "1998-06-18",
+      "status": "Released",
+      "popularity": 13.0584,
+      "vote_average": 7.9,
+      "vote_count": 10902,
+      "poster_path": "/jAbexAtB0aSfP5Ay4TpWHARyVnG.jpg",
+      "genres": [
+        "Animation",
+        "Children's"
+      ],
+      "trailer": {
+        "key": "2z2KsFZs-8I",
+        "name": "Mulan - 1998 Theatrical Trailer (35mm 4K)",
+        "official": false,
+        "size": 2160,
+        "published_at": "2022-08-12T11:08:31"
+      },
+      "overview_ru": "Мулан тайком занимает место отца в армии.",
+      "overview_en": "Mulan secretly takes her father's place in the army."
+    },
+    {
+      "tmdb_id": 863,
+      "title": "Toy Story 2",
+      "ru": "История игрушек 2",
+      "imdb_id": "tt0120363",
+      "original_title": "Toy Story 2",
+      "runtime": 92,
+      "backdrop_path": "/nsfVr4QbbunUrHINN9N7JdVAMTf.jpg",
+      "release_date": "1999-10-30",
+      "status": "Released",
+      "popularity": 19.6729,
+      "vote_average": 7.625,
+      "vote_count": 15723,
+      "poster_path": "/4rbcp3ng8n1MKHjpeqW0L7Fnpzz.jpg",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Comedy"
+      ],
+      "trailer": {
+        "key": "xNWSGRD5CzU",
+        "name": "Toy Story 2 (1999) Trailer #1 | Movieclips Classic Trailers",
+        "official": false,
+        "size": 1080,
+        "published_at": "2017-10-03T21:59:24"
+      },
+      "overview_ru": "Коллекционер похищает Вуди, и друзья отправляются за ним.",
+      "overview_en": "A collector takes Woody and his friends set out to find him."
+    },
+    {
+      "tmdb_id": 10144,
+      "title": "The Little Mermaid",
+      "ru": "Русалочка",
+      "imdb_id": "tt0097757",
+      "original_title": "The Little Mermaid",
+      "runtime": 83,
+      "backdrop_path": "/qGZXYHvWR1TYOU9raCaEABrj9m7.jpg",
+      "release_date": "1989-11-17",
+      "status": "Released",
+      "popularity": 11.5768,
+      "vote_average": 7.351,
+      "vote_count": 8727,
+      "poster_path": "/plcZXvI310FkbwIptvd6rqk63LP.jpg",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "trailer": {
+        "key": "ZGZX5-PAwR8",
+        "name": "\"The Little Mermaid\" Trailer",
+        "official": true,
+        "size": 480,
+        "published_at": "2009-11-21T00:07:01"
+      },
+      "overview_ru": "Русалка Ариэль отдаёт свой голос за возможность жить на суше.",
+      "overview_en": "Ariel trades her voice for a chance to live on land."
+    },
+    {
+      "tmdb_id": 9479,
+      "title": "The Nightmare Before Christmas",
+      "ru": "Кошмар перед Рождеством",
+      "imdb_id": "tt0107688",
+      "original_title": "The Nightmare Before Christmas",
+      "runtime": 76,
+      "backdrop_path": "/dSfrsjhqC6lYe7LYDYnzWeXZmEl.jpg",
+      "release_date": "1993-10-09",
+      "status": "Released",
+      "popularity": 21.4036,
+      "vote_average": 7.9,
+      "vote_count": 11060,
+      "poster_path": "/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg",
+      "genres": [
+        "Children's",
+        "Comedy",
+        "Musical"
+      ],
+      "trailer": {
+        "key": "IoYahD_xNR0",
+        "name": "1994 International Trailer",
+        "official": false,
+        "size": 2160,
+        "published_at": "2024-10-08T23:59:01"
+      },
+      "overview_ru": "Хозяин Хэллоуина решает устроить собственное Рождество.",
+      "overview_en": "The king of Halloween decides to put on his own Christmas."
+    },
+    {
+      "tmdb_id": 10340,
+      "title": "Lady and the Tramp",
+      "ru": "Леди и Бродяга",
+      "imdb_id": "tt0048280",
+      "original_title": "Lady and the Tramp",
+      "runtime": 76,
+      "backdrop_path": "/yGgEg4yimYQJLZrZg3Qhogp2raQ.jpg",
+      "release_date": "1955-06-22",
+      "status": "Released",
+      "popularity": 7.1314,
+      "vote_average": 7.127,
+      "vote_count": 5845,
+      "poster_path": "/340NcWz9SQXWQyf4oicMxjbrLOb.jpg",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Comedy",
+        "Musical",
+        "Romance"
+      ],
+      "trailer": {
+        "key": "SAoLpLXvGN0",
+        "name": "Official Blu-ray Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2012-01-30T19:01:07"
+      },
+      "overview_ru": "Домашний спаниель знакомится с уличным псом и его миром.",
+      "overview_en": "A sheltered spaniel gets to know a stray and his world."
+    },
+    {
+      "tmdb_id": 9487,
+      "title": "A Bug's Life",
+      "ru": "Приключения Флика",
+      "imdb_id": "tt0120623",
+      "original_title": "A Bug's Life",
+      "runtime": 95,
+      "backdrop_path": "/hwwFyowfcbLRVmRBOkvnABBNIOs.jpg",
+      "release_date": "1998-11-25",
+      "status": "Released",
+      "popularity": 12.1525,
+      "vote_average": 6.984,
+      "vote_count": 10123,
+      "poster_path": "/Ah3J9OJVc2CNCuH2zMydXy9fmIC.jpg",
+      "genres": [
+        "Animation",
+        "Children's",
+        "Comedy"
+      ],
+      "trailer": {
+        "key": "mE35XQFxbeo",
+        "name": "Trailer #1",
+        "official": false,
+        "size": 1080,
+        "published_at": "2017-10-27T22:28:17"
+      },
+      "overview_ru": "Муравей по ошибке нанимает циркачей для защиты колонии.",
+      "overview_en": "An ant accidentally hires circus performers to defend his colony."
+    }
+  ],
+  "sci-fi": [
+    {
+      "tmdb_id": 603,
+      "title": "The Matrix",
+      "ru": "Матрица",
+      "imdb_id": "tt0133093",
+      "original_title": "The Matrix",
+      "runtime": 136,
+      "backdrop_path": "/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg",
+      "release_date": "1999-03-31",
+      "status": "Released",
+      "popularity": 49.3155,
+      "vote_average": 8.268,
+      "vote_count": 29578,
+      "poster_path": "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "FVI84Dfx2-I",
+        "name": "Official 25th Anniversary Trailer #3",
+        "official": true,
+        "size": 2160,
+        "published_at": "2024-09-17T17:49:33"
+      },
+      "overview_ru": "Программист замечает сбои в привычной реальности.",
+      "overview_en": "A programmer notices glitches in his everyday reality."
+    },
+    {
+      "tmdb_id": 11,
+      "title": "Star Wars",
+      "ru": "Звёздные войны: Эпизод 4 - Новая надежда",
+      "imdb_id": "tt0076759",
+      "original_title": "Star Wars",
+      "runtime": 121,
+      "backdrop_path": "/zqkmTXzjkAgXmEWLRsY4UpTWCeo.jpg",
+      "release_date": "1977-05-25",
+      "status": "Released",
+      "popularity": 30.3939,
+      "vote_average": 8.206,
+      "vote_count": 23380,
+      "poster_path": "/fai0rspsNeJCS69wHNjOdWxcI7P.jpg",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Sci-Fi"
+      ],
+      "trailer": {
+        "key": "i-vsILeJ8_8",
+        "name": "Teaser Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2013-10-09T19:00:04"
+      },
+      "overview_ru": "Послание в памяти дроида втягивает Люка в галактическую войну.",
+      "overview_en": "A message stored in a droid draws Luke into a galactic war."
+    },
+    {
+      "tmdb_id": 78,
+      "title": "Blade Runner",
+      "ru": "Бегущий по лезвию",
+      "imdb_id": "tt0083658",
+      "original_title": "Blade Runner",
+      "runtime": 118,
+      "backdrop_path": "/2spEHYDcyE9r9mS7AFEscfKVDzO.jpg",
+      "release_date": "1982-06-25",
+      "status": "Released",
+      "popularity": 22.4235,
+      "vote_average": 7.936,
+      "vote_count": 15855,
+      "poster_path": "/63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg",
+      "genres": [
+        "Film-Noir",
+        "Sci-Fi"
+      ],
+      "trailer": {
+        "key": "qoEyZoOTtss",
+        "name": "The Final Cut Trailer",
+        "official": true,
+        "size": 2160,
+        "published_at": "2017-08-11T18:57:14"
+      },
+      "overview_ru": "В дождливом Лос-Анджелесе Декард ищет беглых репликантов.",
+      "overview_en": "Deckard tracks down runaway replicants in rain-soaked Los Angeles."
+    },
+    {
+      "tmdb_id": 348,
+      "title": "Alien",
+      "ru": "Чужой",
+      "imdb_id": "tt0078748",
+      "original_title": "Alien",
+      "runtime": 117,
+      "backdrop_path": "/gZbcm1ADEXuxs1TsBVOBdk4heGI.jpg",
+      "release_date": "1979-05-25",
+      "status": "Released",
+      "popularity": 25.9068,
+      "vote_average": 8.2,
+      "vote_count": 17345,
+      "poster_path": "/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
+      "genres": [
+        "Action",
+        "Horror",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "sVwH0hIvV5k",
+        "name": "Modern Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2020-10-16T19:00:06"
+      },
+      "overview_ru": "Команда грузового корабля проверяет сигнал с далёкой луны.",
+      "overview_en": "A cargo crew investigates a signal from a distant moon."
+    },
+    {
+      "tmdb_id": 105,
+      "title": "Back to the Future",
+      "ru": "Назад в будущее",
+      "imdb_id": "tt0088763",
+      "original_title": "Back to the Future",
+      "runtime": 116,
+      "backdrop_path": "/qskzmLTbarKnXDbo2HRj4NJ3vcW.jpg",
+      "release_date": "1985-07-03",
+      "status": "Released",
+      "popularity": 28.3994,
+      "vote_average": 8.332,
+      "vote_count": 23009,
+      "poster_path": "/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg",
+      "genres": [
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "trailer": {
+        "key": "ez6WQ7IX72U",
+        "name": "40th Anniversary Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2025-08-29T16:01:24"
+      },
+      "overview_ru": "Подросток попадает в прошлое и мешает знакомству родителей.",
+      "overview_en": "A teenager travels back in time and disrupts his parents' first meeting."
+    },
+    {
+      "tmdb_id": 280,
+      "title": "Terminator 2: Judgment Day",
+      "ru": "Терминатор 2: Судный день",
+      "imdb_id": "tt0103064",
+      "original_title": "Terminator 2: Judgment Day",
+      "runtime": 137,
+      "backdrop_path": "/izkMjmhauFx9DjoBQqM5sM5WAwE.jpg",
+      "release_date": "1991-07-03",
+      "status": "Released",
+      "popularity": 27.0783,
+      "vote_average": 8.2,
+      "vote_count": 15396,
+      "poster_path": "/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "BuBD2s2NmEM",
+        "name": "35th Anniversary Trailer",
+        "official": true,
+        "size": 2160,
+        "published_at": "2026-07-07T12:00:50"
+      },
+      "overview_ru": "На защиту Джона Коннора из будущего прибывает машина.",
+      "overview_en": "A machine arrives from the future to protect John Connor."
+    },
+    {
+      "tmdb_id": 1891,
+      "title": "The Empire Strikes Back",
+      "ru": "Звёздные войны: Эпизод 5 - Империя наносит ответный удар",
+      "imdb_id": "tt0080684",
+      "original_title": "The Empire Strikes Back",
+      "runtime": 124,
+      "backdrop_path": "/k9pshruhCpJAdH9RaGJO6jaWQ4X.jpg",
+      "release_date": "1980-05-20",
+      "status": "Released",
+      "popularity": 15.1942,
+      "vote_average": 8.4,
+      "vote_count": 19328,
+      "poster_path": "/nNAeTmF4CtdSgMDplXTDPOpYzsX.jpg",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Sci-Fi",
+        "War"
+      ],
+      "trailer": {
+        "key": "vU6L3jXt2r8",
+        "name": "The Empire Strikes Back - Star Wars: The Digital Movie Collection",
+        "official": true,
+        "size": 1080,
+        "published_at": "2015-04-07T02:30:00"
+      },
+      "overview_ru": "Пока повстанцы отступают, Люк ищет учителя на Дагобе.",
+      "overview_en": "As the rebels retreat, Luke seeks a teacher on Dagobah."
+    },
+    {
+      "tmdb_id": 679,
+      "title": "Aliens",
+      "ru": "Чужие",
+      "imdb_id": "tt0090605",
+      "original_title": "Aliens",
+      "runtime": 137,
+      "backdrop_path": "/4kix6fAblJIH6eMs0Ku2loyZJXK.jpg",
+      "release_date": "1986-07-18",
+      "status": "Released",
+      "popularity": 14.9574,
+      "vote_average": 8,
+      "vote_count": 11522,
+      "poster_path": "/r1x5JGpyqZU8PYhbs4UcrO1Xb6x.jpg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Thriller",
+        "War"
+      ],
+      "trailer": {
+        "key": "8OxirbuHsBA",
+        "name": "Modern Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2018-04-12T17:25:16"
+      },
+      "overview_ru": "Рипли возвращается на луну, с колонией которой пропала связь.",
+      "overview_en": "Ripley returns to the moon after its colony falls silent."
+    },
+    {
+      "tmdb_id": 218,
+      "title": "The Terminator",
+      "ru": "Терминатор",
+      "imdb_id": "tt0088247",
+      "original_title": "The Terminator",
+      "runtime": 108,
+      "backdrop_path": "/ffdqHMWkh1h9MABwIfbfRJhgFW6.jpg",
+      "release_date": "1984-10-26",
+      "status": "Released",
+      "popularity": 20.7533,
+      "vote_average": 7.702,
+      "vote_count": 15608,
+      "poster_path": "/qvktm0BHcnmDpul4Hz01GIazWPr.jpg",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "nGrW-OR2uDk",
+        "name": "Official Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2024-05-06T18:00:31"
+      },
+      "overview_ru": "Киборг из будущего охотится на Сару Коннор.",
+      "overview_en": "A cyborg from the future hunts Sarah Connor."
+    },
+    {
+      "tmdb_id": 1892,
+      "title": "Return of the Jedi",
+      "ru": "Звёздные войны: Эпизод 6 - Возвращение Джедая",
+      "imdb_id": "tt0086190",
+      "original_title": "Return of the Jedi",
+      "runtime": 132,
+      "backdrop_path": "/ziECpBRIyclmBNaFSWlvCfsKbMD.jpg",
+      "release_date": "1983-05-25",
+      "status": "Released",
+      "popularity": 11.7219,
+      "vote_average": 7.912,
+      "vote_count": 17728,
+      "poster_path": "/jQYlydvHm3kUix1f8prMucrplhm.jpg",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Romance",
+        "Sci-Fi",
+        "War"
+      ],
+      "trailer": {
+        "key": "MAW1E3JIQZE",
+        "name": "Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2016-05-25T16:31:29"
+      },
+      "overview_ru": "Люк спешит спасти Хана и вновь встретиться с Вейдером.",
+      "overview_en": "Luke sets out to rescue Han and confront Vader again."
+    }
+  ],
+  "drama": [
+    {
+      "tmdb_id": 278,
+      "title": "The Shawshank Redemption",
+      "ru": "Побег из Шоушенка",
+      "imdb_id": "tt0111161",
+      "original_title": "The Shawshank Redemption",
+      "runtime": 142,
+      "backdrop_path": "/v8xVDqt8uCul3c3mgx4VpGCwxJC.jpg",
+      "release_date": "1994-09-23",
+      "status": "Released",
+      "popularity": 56.331,
+      "vote_average": 8.736,
+      "vote_count": 32160,
+      "poster_path": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+      "genres": [
+        "Drama"
+      ],
+      "trailer": {
+        "key": "PLl99DlL6b4",
+        "name": "Official Trailer",
+        "official": true,
+        "size": 2160,
+        "published_at": "2021-07-27T19:59:46"
+      },
+      "overview_ru": "Банкир в тюрьме Шоушенк находит друга и строит планы на будущее.",
+      "overview_en": "An imprisoned banker finds a friend and makes plans for the future."
+    },
+    {
+      "tmdb_id": 13,
+      "title": "Forrest Gump",
+      "ru": "Форрест Гамп",
+      "imdb_id": "tt0109830",
+      "original_title": "Forrest Gump",
+      "runtime": 142,
+      "backdrop_path": "/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg",
+      "release_date": "1994-06-23",
+      "status": "Released",
+      "popularity": 33.8048,
+      "vote_average": 8.461,
+      "vote_count": 31186,
+      "poster_path": "/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "War"
+      ],
+      "trailer": {
+        "key": "Mj9IA9tTfio",
+        "name": "Official 25th Anniversary Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2019-05-08T21:19:18"
+      },
+      "overview_ru": "Форрест рассказывает незнакомцам на остановке историю своей жизни.",
+      "overview_en": "Forrest tells strangers at a bus stop about his life."
+    },
+    {
+      "tmdb_id": 497,
+      "title": "The Green Mile",
+      "ru": "Зелёная миля",
+      "imdb_id": "tt0120689",
+      "original_title": "The Green Mile",
+      "runtime": 189,
+      "backdrop_path": "/amZavErrjrdgDwhsIdpWxHNenIx.jpg",
+      "release_date": "1999-12-10",
+      "status": "Released",
+      "popularity": 25.98,
+      "vote_average": 8.504,
+      "vote_count": 20336,
+      "poster_path": "/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg",
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "Bg7epsq0OIQ",
+        "name": "Official Trailer",
+        "official": true,
+        "size": 2160,
+        "published_at": "2022-02-09T15:00:37"
+      },
+      "overview_ru": "Надзиратель знакомится с заключённым, который умеет исцелять.",
+      "overview_en": "A prison guard meets an inmate with a gift for healing."
+    },
+    {
+      "tmdb_id": 424,
+      "title": "Schindler's List",
+      "ru": "Список Шиндлера",
+      "imdb_id": "tt0108052",
+      "original_title": "Schindler's List",
+      "runtime": 195,
+      "backdrop_path": "/zb6fM1CX41D9rF9hdgclu0peUmy.jpg",
+      "release_date": "1993-12-15",
+      "status": "Released",
+      "popularity": 23.1764,
+      "vote_average": 8.571,
+      "vote_count": 18358,
+      "poster_path": "/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
+      "genres": [
+        "Drama",
+        "War"
+      ],
+      "trailer": {
+        "key": "v0RB-3sWbBA",
+        "name": "Official Theatrical Trailer",
+        "official": true,
+        "size": 480,
+        "published_at": "2018-11-13T01:45:03"
+      },
+      "overview_ru": "Промышленник в оккупированной Польше пытается спасти своих рабочих.",
+      "overview_en": "An industrialist in occupied Poland tries to save his workers."
+    },
+    {
+      "tmdb_id": 489,
+      "title": "Good Will Hunting",
+      "ru": "Умница Уилл Хантинг",
+      "imdb_id": "tt0119217",
+      "original_title": "Good Will Hunting",
+      "runtime": 127,
+      "backdrop_path": "/xj1Sv1xm4Y0ydBueGuf10Y9qM0O.jpg",
+      "release_date": "1997-12-05",
+      "status": "Released",
+      "popularity": 20.0617,
+      "vote_average": 8.171,
+      "vote_count": 14796,
+      "poster_path": "/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
+      "genres": [
+        "Drama"
+      ],
+      "trailer": {
+        "key": "ReIJ1lbL-Q8",
+        "name": "Official Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2015-01-14T17:00:03"
+      },
+      "overview_ru": "Талантливый уборщик решает задачу, оставленную для студентов.",
+      "overview_en": "A gifted janitor solves a problem left for university students."
+    },
+    {
+      "tmdb_id": 37165,
+      "title": "The Truman Show",
+      "ru": "Шоу Трумана",
+      "imdb_id": "tt0120382",
+      "original_title": "The Truman Show",
+      "runtime": 103,
+      "backdrop_path": "/rmiG2uwcNoGFmBKMoa1pIcf514L.jpg",
+      "release_date": "1998-06-04",
+      "status": "Released",
+      "popularity": 24.9982,
+      "vote_average": 8.164,
+      "vote_count": 21466,
+      "poster_path": "/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
+      "genres": [
+        "Drama"
+      ],
+      "trailer": {
+        "key": "N1VlDVRiFrk",
+        "name": "The Truman Show - Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2015-02-03T21:21:49"
+      },
+      "overview_ru": "Труман начинает подозревать, что родной город скрывает от него тайну.",
+      "overview_en": "Truman starts to suspect his hometown is hiding something from him."
+    },
+    {
+      "tmdb_id": 510,
+      "title": "One Flew Over the Cuckoo's Nest",
+      "ru": "Пролетая над гнездом кукушки",
+      "imdb_id": "tt0073486",
+      "original_title": "One Flew Over the Cuckoo's Nest",
+      "runtime": 135,
+      "backdrop_path": "/vMylmakO2K9cZexNUze8wa9muJp.jpg",
+      "release_date": "1975-11-19",
+      "status": "Released",
+      "popularity": 15.0051,
+      "vote_average": 8.401,
+      "vote_count": 12098,
+      "poster_path": "/am75OoJrAkhtWQDrVYCSXUyHWd5.jpg",
+      "genres": [
+        "Drama"
+      ],
+      "trailer": {
+        "key": "F4da9uRIg8c",
+        "name": "4K Restoration - Official UK Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2025-10-02T12:30:41"
+      },
+      "overview_ru": "Новый пациент бросает вызов порядкам психиатрической клиники.",
+      "overview_en": "A new patient challenges the rules of a psychiatric ward."
+    },
+    {
+      "tmdb_id": 1366,
+      "title": "Rocky",
+      "ru": "Рокки",
+      "imdb_id": "tt0075148",
+      "original_title": "Rocky",
+      "runtime": 119,
+      "backdrop_path": "/bacOuUnRBoAO1NjMfsAGX2EKRrS.jpg",
+      "release_date": "1976-12-03",
+      "status": "Released",
+      "popularity": 18.725,
+      "vote_average": 7.808,
+      "vote_count": 9256,
+      "poster_path": "/raayaQ9WTUGolsYHPWc2bGonu58.jpg",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "trailer": {
+        "key": "dmd9tEt9F30",
+        "name": "50th Anniversary | Official 4K Trailer",
+        "official": true,
+        "size": 2160,
+        "published_at": "2026-09-30T17:00:09"
+      },
+      "overview_ru": "Боксёр из Филадельфии получает шанс сразиться с чемпионом.",
+      "overview_en": "A Philadelphia boxer gets a chance to take on the champion."
+    },
+    {
+      "tmdb_id": 14,
+      "title": "American Beauty",
+      "ru": "Красота по-американски",
+      "imdb_id": "tt0169547",
+      "original_title": "American Beauty",
+      "runtime": 122,
+      "backdrop_path": "/kEA3iOrV1DpHQ3Z01Q28y2Qoc89.jpg",
+      "release_date": "1999-09-15",
+      "status": "Released",
+      "popularity": 12.8517,
+      "vote_average": 7.996,
+      "vote_count": 13693,
+      "poster_path": "/wby9315QzVKdW9BonAefg8jGTTb.jpg",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "trailer": {
+        "key": "XCxzXblZyfQ",
+        "name": "Theatrical Trailer",
+        "official": true,
+        "size": 720,
+        "published_at": "2021-01-12T04:12:47"
+      },
+      "overview_ru": "Отец семейства пытается заново устроить свою жизнь в пригороде.",
+      "overview_en": "A suburban father tries to reinvent his life."
+    },
+    {
+      "tmdb_id": 550,
+      "title": "Fight Club",
+      "ru": "Бойцовский клуб",
+      "imdb_id": "tt0137523",
+      "original_title": "Fight Club",
+      "runtime": 139,
+      "backdrop_path": "/c6OLXfKAk5BKeR6broC8pYiCquX.jpg",
+      "release_date": "1999-10-15",
+      "status": "Released",
+      "popularity": 43.6339,
+      "vote_average": 8.438,
+      "vote_count": 33645,
+      "poster_path": "/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
+      "genres": [
+        "Drama"
+      ],
+      "trailer": {
+        "key": "dfeUzm6KF4g",
+        "name": "20th Anniversary Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2019-10-15T18:59:47"
+      },
+      "overview_ru": "Двое знакомых организуют подпольный бойцовский клуб.",
+      "overview_en": "Two acquaintances start an underground fight club."
+    }
+  ],
+  "crime": [
+    {
+      "tmdb_id": 274,
+      "title": "The Silence of the Lambs",
+      "ru": "Молчание ягнят",
+      "imdb_id": "tt0102926",
+      "original_title": "The Silence of the Lambs",
+      "runtime": 119,
+      "backdrop_path": "/mbOx1wxMLikzwWUO9TKAcFIy6op.jpg",
+      "release_date": "1991-02-14",
+      "status": "Released",
+      "popularity": 5.6419,
+      "vote_average": 8.347,
+      "vote_count": 19071,
+      "poster_path": "/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg",
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "6iB21hsprAQ",
+        "name": "Official Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2023-05-08T22:00:04"
+      },
+      "overview_ru": "Стажёр ФБР просит заключённого психиатра помочь в поисках убийцы.",
+      "overview_en": "An FBI trainee asks an imprisoned psychiatrist to help track a killer."
+    },
+    {
+      "tmdb_id": 680,
+      "title": "Pulp Fiction",
+      "ru": "Криминальное чтиво",
+      "imdb_id": "tt0110912",
+      "original_title": "Pulp Fiction",
+      "runtime": 154,
+      "backdrop_path": "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+      "release_date": "1994-09-10",
+      "status": "Released",
+      "popularity": 35.0523,
+      "vote_average": 8.479,
+      "vote_count": 31619,
+      "poster_path": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "trailer": {
+        "key": "tGpTpVyI_OQ",
+        "name": "Official Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2014-11-12T16:59:57"
+      },
+      "overview_ru": "В Лос-Анджелесе пересекаются пути боксёра и двух наёмных убийц.",
+      "overview_en": "A boxer and two hitmen cross paths in Los Angeles."
+    },
+    {
+      "tmdb_id": 807,
+      "title": "Se7en",
+      "ru": "Семь",
+      "imdb_id": "tt0114369",
+      "original_title": "Se7en",
+      "runtime": 127,
+      "backdrop_path": "/jwBs4djVIe9Kz3Vu9rsI9aEEKWU.jpg",
+      "release_date": "1995-09-22",
+      "status": "Released",
+      "popularity": 28.5291,
+      "vote_average": 8.382,
+      "vote_count": 24490,
+      "poster_path": "/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "KPOuJGkpblk",
+        "name": "Official 4K Trailer",
+        "official": true,
+        "size": 2160,
+        "published_at": "2024-11-19T19:02:31"
+      },
+      "overview_ru": "Двое детективов обнаруживают общий замысел в серии убийств.",
+      "overview_en": "Two detectives uncover a pattern behind a series of murders."
+    },
+    {
+      "tmdb_id": 629,
+      "title": "The Usual Suspects",
+      "ru": "Подозрительные лица",
+      "imdb_id": "tt0114814",
+      "original_title": "The Usual Suspects",
+      "runtime": 106,
+      "backdrop_path": "/hy0Hx9fMPk2fmw26Li60z1S2giU.jpg",
+      "release_date": "1995-07-19",
+      "status": "Released",
+      "popularity": 15.1001,
+      "vote_average": 8.162,
+      "vote_count": 12089,
+      "poster_path": "/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg",
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "jM3jrHGAsIE",
+        "name": "Official Sizzle",
+        "official": true,
+        "size": 2160,
+        "published_at": "2025-02-03T12:59:36"
+      },
+      "overview_ru": "Выживший после взрыва в порту рассказывает о встрече пятерых преступников.",
+      "overview_en": "A harbor blast survivor recounts how five criminals met."
+    },
+    {
+      "tmdb_id": 238,
+      "title": "The Godfather",
+      "ru": "Крёстный отец",
+      "imdb_id": "tt0068646",
+      "original_title": "The Godfather",
+      "runtime": 175,
+      "backdrop_path": "/tSPT36ZKlP2WVHJLM4cQPLSzv3b.jpg",
+      "release_date": "1972-03-14",
+      "status": "Released",
+      "popularity": 51.7763,
+      "vote_average": 8.692,
+      "vote_count": 24229,
+      "poster_path": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "trailer": {
+        "key": "Ew9ngL1GZvs",
+        "name": "50th Anniversary Trailer",
+        "official": true,
+        "size": 2160,
+        "published_at": "2022-01-13T13:59:54"
+      },
+      "overview_ru": "Младшему сыну главы мафии приходится вмешаться в дела семьи.",
+      "overview_en": "A mob boss's youngest son gets drawn into the family business."
+    },
+    {
+      "tmdb_id": 240,
+      "title": "The Godfather Part II",
+      "ru": "Крёстный отец 2",
+      "imdb_id": "tt0071562",
+      "original_title": "The Godfather Part II",
+      "runtime": 202,
+      "backdrop_path": "/pGzqRKrYeK4LogoysNro0vG8d8N.jpg",
+      "release_date": "1974-12-20",
+      "status": "Released",
+      "popularity": 25.9266,
+      "vote_average": 8.575,
+      "vote_count": 14787,
+      "poster_path": "/8a1lJs7mFyGhGhZZDT1azJUoQiZ.jpg",
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "trailer": {
+        "key": "9O1Iy9od7-A",
+        "name": "Trailer",
+        "official": true,
+        "size": 360,
+        "published_at": "2012-06-01T17:52:58"
+      },
+      "overview_ru": "Майкл расширяет влияние семьи, а воспоминания возвращают к юности его отца.",
+      "overview_en": "Michael extends the family's reach as flashbacks trace his father's youth."
+    },
+    {
+      "tmdb_id": 769,
+      "title": "GoodFellas",
+      "ru": "Славные парни",
+      "imdb_id": "tt0099685",
+      "original_title": "GoodFellas",
+      "runtime": 145,
+      "backdrop_path": "/6qgSKYgkHLL0vAVbsqRfo8KmZgL.jpg",
+      "release_date": "1990-09-12",
+      "status": "Released",
+      "popularity": 24.6949,
+      "vote_average": 8.5,
+      "vote_count": 15213,
+      "poster_path": "/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "trailer": {
+        "key": "PTBRNXGQR9Q",
+        "name": "BFI Re-Release Trailer",
+        "official": true,
+        "size": 720,
+        "published_at": "2016-12-08T11:59:48"
+      },
+      "overview_ru": "Генри Хилл вспоминает годы, проведённые в нью-йоркской мафии.",
+      "overview_en": "Henry Hill recalls his years in the New York mob."
+    },
+    {
+      "tmdb_id": 275,
+      "title": "Fargo",
+      "ru": "Фарго",
+      "imdb_id": "tt0116282",
+      "original_title": "Fargo",
+      "runtime": 98,
+      "backdrop_path": "/747dgDfL5d8esobk7h4odaOFhUq.jpg",
+      "release_date": "1996-03-08",
+      "status": "Released",
+      "popularity": 11.2183,
+      "vote_average": 7.849,
+      "vote_count": 9726,
+      "poster_path": "/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "Y4h7NITkNG0",
+        "name": "Official Sizzle",
+        "official": true,
+        "size": 1080,
+        "published_at": "2026-11-04T15:00:13"
+      },
+      "overview_ru": "Полицейская из Миннесоты расследует последствия неудачного похищения.",
+      "overview_en": "A Minnesota police officer investigates the fallout of a botched kidnapping."
+    },
+    {
+      "tmdb_id": 949,
+      "title": "Heat",
+      "ru": "Схватка",
+      "imdb_id": "tt0113277",
+      "original_title": "Heat",
+      "runtime": 170,
+      "backdrop_path": "/uI22JkEMediWyiRqhllNqeeGtW0.jpg",
+      "release_date": "1995-12-15",
+      "status": "Released",
+      "popularity": 20.6251,
+      "vote_average": 8,
+      "vote_count": 9052,
+      "poster_path": "/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "14oNcFxiVaQ",
+        "name": "Original Theatrical Trailer",
+        "official": true,
+        "size": 360,
+        "published_at": "2014-07-09T00:02:53"
+      },
+      "overview_ru": "Детектив Лос-Анджелеса выходит на след группы грабителей банков.",
+      "overview_en": "A Los Angeles detective closes in on a crew of bank robbers."
+    },
+    {
+      "tmdb_id": 101,
+      "title": "Léon: The Professional",
+      "ru": "Леон",
+      "imdb_id": "tt0110413",
+      "original_title": "Léon",
+      "runtime": 111,
+      "backdrop_path": "/fj0hwDJEOOHllRim2BMt5L7tbjf.jpg",
+      "release_date": "1994-09-14",
+      "status": "Released",
+      "popularity": 20.1176,
+      "vote_average": 8.287,
+      "vote_count": 16965,
+      "poster_path": "/bxB2q91nKYp8JNzqE7t7TWBVupB.jpg",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Romance",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "DD-6bmOY__g",
+        "name": "30 Year Anniversary 4K Restoration - Official Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2024-11-27T22:53:05"
+      },
+      "overview_ru": "Наёмный убийца даёт убежище девочке из соседней квартиры.",
+      "overview_en": "A hitman shelters a girl from the apartment next door."
+    }
+  ],
+  "adventure": [
+    {
+      "tmdb_id": 85,
+      "title": "Raiders of the Lost Ark",
+      "ru": "Индиана Джонс: В поисках утраченного ковчега",
+      "imdb_id": "tt0082971",
+      "original_title": "Raiders of the Lost Ark",
+      "runtime": 115,
+      "backdrop_path": "/zPACwR32amTNvzId9qyapCWXYDJ.jpg",
+      "release_date": "1981-06-12",
+      "status": "Released",
+      "popularity": 17.9793,
+      "vote_average": 7.9,
+      "vote_count": 14382,
+      "poster_path": "/ceG9VzoRAVGwivFU403Wc3AHRys.jpg",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "trailer": {
+        "key": "0xQSIdSRlAk",
+        "name": "Paramount Movies Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2021-05-11T18:59:53"
+      },
+      "overview_ru": "Археолог Индиана Джонс отправляется на поиски Ковчега Завета.",
+      "overview_en": "Archaeologist Indiana Jones goes in search of the Ark of the Covenant."
+    },
+    {
+      "tmdb_id": 329,
+      "title": "Jurassic Park",
+      "ru": "Парк юрского периода",
+      "imdb_id": "tt0107290",
+      "original_title": "Jurassic Park",
+      "runtime": 127,
+      "backdrop_path": "/yDouuYvRwt1Z8oAyi2ZplngPDrZ.jpg",
+      "release_date": "1993-06-11",
+      "status": "Released",
+      "popularity": 12.1866,
+      "vote_average": 7.979,
+      "vote_count": 18806,
+      "poster_path": "/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "trailer": {
+        "key": "Rz_FvTXa_qY",
+        "name": "30th Anniversary Official Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2023-08-08T16:07:26"
+      },
+      "overview_ru": "На острове с живыми динозаврами отказывает система охраны.",
+      "overview_en": "Security fails on an island populated by living dinosaurs."
+    },
+    {
+      "tmdb_id": 562,
+      "title": "Die Hard",
+      "ru": "Крепкий орешек",
+      "imdb_id": "tt0095016",
+      "original_title": "Die Hard",
+      "runtime": 132,
+      "backdrop_path": "/bvk2AAH64lP2YZs02Q3jskfHT8j.jpg",
+      "release_date": "1988-07-15",
+      "status": "Released",
+      "popularity": 33.5047,
+      "vote_average": 7.82,
+      "vote_count": 13027,
+      "poster_path": "/7Bjd8kfmDSOzpmhySpEhkUyK2oH.jpg",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "trailer": {
+        "key": "4Wi28Vsi_ZU",
+        "name": "The Greatest Christmas Story",
+        "official": true,
+        "size": 1080,
+        "published_at": "2018-12-18T18:51:25"
+      },
+      "overview_ru": "Полицейский оказывается в захваченном преступниками небоскрёбе.",
+      "overview_en": "A police officer is trapped in a high-rise taken over by criminals."
+    },
+    {
+      "tmdb_id": 954,
+      "title": "Mission: Impossible",
+      "ru": "Миссия невыполнима",
+      "imdb_id": "tt0117060",
+      "original_title": "Mission: Impossible",
+      "runtime": 111,
+      "backdrop_path": "/sra8XnL96OyLHENcglmZJg6HA8z.jpg",
+      "release_date": "1996-05-22",
+      "status": "Released",
+      "popularity": 11.8477,
+      "vote_average": 7,
+      "vote_count": 10583,
+      "poster_path": "/l5uxY5m5OInWpcExIpKG6AR3rgL.jpg",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Mystery"
+      ],
+      "trailer": {
+        "key": "L8Pbjh4EZRk",
+        "name": "Official Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2025-02-17T19:00:09"
+      },
+      "overview_ru": "После провала операции Итан Хант ищет предателя.",
+      "overview_en": "Ethan Hunt searches for a traitor after a mission goes wrong."
+    },
+    {
+      "tmdb_id": 568,
+      "title": "Apollo 13",
+      "ru": "Аполлон 13",
+      "imdb_id": "tt0112384",
+      "original_title": "Apollo 13",
+      "runtime": 140,
+      "backdrop_path": "/n0FDJI9c0uWiZwm8wgXVjaMBn96.jpg",
+      "release_date": "1995-06-30",
+      "status": "Released",
+      "popularity": 8.8462,
+      "vote_average": 7.464,
+      "vote_count": 6294,
+      "poster_path": "/tVeKscCm2fY1xDXZk8PgnZ87h9S.jpg",
+      "genres": [
+        "Drama"
+      ],
+      "trailer": {
+        "key": "B1KJ9XeZuxA",
+        "name": "30th Anniversary Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2025-07-24T16:00:30"
+      },
+      "overview_ru": "Авария на пути к Луне ставит под угрозу возвращение экипажа.",
+      "overview_en": "An accident on the way to the Moon threatens the crew's return."
+    },
+    {
+      "tmdb_id": 89,
+      "title": "Indiana Jones and the Last Crusade",
+      "ru": "Индиана Джонс и последний крестовый поход",
+      "imdb_id": "tt0097576",
+      "original_title": "Indiana Jones and the Last Crusade",
+      "runtime": 127,
+      "backdrop_path": "/7KGdTzKux4fp5sW7hUM33NWqBU1.jpg",
+      "release_date": "1989-05-24",
+      "status": "Released",
+      "popularity": 11.1177,
+      "vote_average": 7.9,
+      "vote_count": 11672,
+      "poster_path": "/sizg1AU8f8JDZX4QIgE4pjUMBvx.jpg",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "trailer": {
+        "key": "DKg36LBVgfg",
+        "name": "Paramount Movies Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2021-05-11T18:59:53"
+      },
+      "overview_ru": "Поиски пропавшего отца приводят Индиану Джонса к тайне Грааля.",
+      "overview_en": "The search for his missing father puts Indiana Jones on the trail of the Grail."
+    },
+    {
+      "tmdb_id": 87,
+      "title": "Indiana Jones and the Temple of Doom",
+      "ru": "Индиана Джонс и Храм Судьбы",
+      "imdb_id": "tt0087469",
+      "original_title": "Indiana Jones and the Temple of Doom",
+      "runtime": 118,
+      "backdrop_path": "/f133nWlU6yUkZqqwcCXCbTEJWHr.jpg",
+      "release_date": "1984-05-23",
+      "status": "Released",
+      "popularity": 12.3174,
+      "vote_average": 7.31,
+      "vote_count": 10646,
+      "poster_path": "/gpdVNUaa4LhRMLfJOPj1AZdhAZ3.jpg",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "trailer": {
+        "key": "WBdyLyijZhU",
+        "name": "Paramount Movies Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2021-05-11T18:59:53"
+      },
+      "overview_ru": "Жители индийской деревни просят Джонса отыскать пропавших детей.",
+      "overview_en": "Villagers in India ask Jones to find their missing children."
+    },
+    {
+      "tmdb_id": 744,
+      "title": "Top Gun",
+      "ru": "Лучший стрелок",
+      "imdb_id": "tt0092099",
+      "original_title": "Top Gun",
+      "runtime": 110,
+      "backdrop_path": "/dBgxEkWe17R0AJDAvAhpeVELQx2.jpg",
+      "release_date": "1986-05-16",
+      "status": "Released",
+      "popularity": 15.897,
+      "vote_average": 7.071,
+      "vote_count": 10210,
+      "poster_path": "/xUuHj3CgmZQ9P2cMaqQs4J0d4Zc.jpg",
+      "genres": [
+        "Action",
+        "Romance"
+      ],
+      "trailer": {
+        "key": "Klc__shdj88",
+        "name": "40th Anniversary Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2026-04-21T13:00:08"
+      },
+      "overview_ru": "Лётчик Мэверик проходит обучение в школе воздушного боя.",
+      "overview_en": "Maverick tests his skills at a fighter pilot school."
+    },
+    {
+      "tmdb_id": 98,
+      "title": "Gladiator",
+      "ru": "Гладиатор",
+      "imdb_id": "tt0172495",
+      "original_title": "Gladiator",
+      "runtime": 155,
+      "backdrop_path": "/hND7xAaxxBgaIspp9iMsaEXOSTz.jpg",
+      "release_date": "2000-05-04",
+      "status": "Released",
+      "popularity": 25.8667,
+      "vote_average": 8.235,
+      "vote_count": 22116,
+      "poster_path": "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "trailer": {
+        "key": "P5ieIbInFpg",
+        "name": "Official Trailer",
+        "official": true,
+        "size": 1080,
+        "published_at": "2021-06-17T15:59:56"
+      },
+      "overview_ru": "Римский полководец теряет власть и выходит на арену гладиатором.",
+      "overview_en": "A Roman general loses his command and enters the arena as a gladiator."
+    },
+    {
+      "tmdb_id": 197,
+      "title": "Braveheart",
+      "ru": "Храброе сердце",
+      "imdb_id": "tt0112573",
+      "original_title": "Braveheart",
+      "runtime": 178,
+      "backdrop_path": "/vXhTr0cN54R0TbSD9iG5cuAEWcT.jpg",
+      "release_date": "1995-05-24",
+      "status": "Released",
+      "popularity": 15.124,
+      "vote_average": 7.946,
+      "vote_count": 11762,
+      "poster_path": "/or1gBugydmjToAEq7OZY0owwFk.jpg",
+      "genres": [
+        "Action",
+        "Drama",
+        "War"
+      ],
+      "trailer": {
+        "key": "nMft5QDOHek",
+        "name": "Trailer",
+        "official": true,
+        "size": 360,
+        "published_at": "2012-05-23T01:44:27"
+      },
+      "overview_ru": "Уильям Уоллес возглавляет восстание в средневековой Шотландии.",
+      "overview_en": "William Wallace leads an uprising in medieval Scotland."
+    }
+  ]
+}

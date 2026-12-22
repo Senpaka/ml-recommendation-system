@@ -46,7 +46,7 @@ const palettes = [
 
 export function Cover({ variant }: { variant: number }) {
   const [ink, paper] = palettes[variant]
-  return <svg viewBox="0 0 220 290" aria-hidden="true">
+  return <svg viewBox="0 0 220 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="220" height="290" fill={paper}/>
     {variant === 0 && <>
       <rect width="220" height="290" fill={ink}/>
