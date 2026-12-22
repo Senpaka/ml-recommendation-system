@@ -10,7 +10,7 @@ from core.database.models.users import User
 from core.database.repositories.movie import MovieRepository
 from core.database.repositories.recommendation import RecommendationRepository
 from services.api_service.dependencies import get_db
-from services.api_service.schemas import RecommendationItem
+from services.api_service.schemas import Language, RecommendationItem
 
 logger = logging.getLogger(__name__)
 
@@ -27,19 +27,19 @@ def _load_recommendations(
     recommendation_repository: RecommendationRepository,
     movie_repository: MovieRepository,
     user_ids: list[int],
+    language: str,
     k: int,
 ) -> dict[int, list[RecommendationItem]]:
 
     rows = recommendation_repository.get_recommendations_for_users(user_ids, k)
     metadata = movie_repository.get_movie_metadata(
-        {movie_id for items in rows.values() for movie_id, _, _ in items}
+        {movie_id for items in rows.values() for movie_id, _, _ in items},
+        language,
     )
     return {
         user_id: [
-            RecommendationItem(
-                movie_id=movie_id, score=score, title=title, **metadata[movie_id]
-            )
-            for movie_id, score, title in items
+            RecommendationItem(movie_id=movie_id, score=score, **metadata[movie_id])
+            for movie_id, score, _ in items
             if movie_id in metadata
         ]
         for user_id, items in rows.items()
@@ -50,6 +50,7 @@ def _load_recommendations(
 def get_batch_recommendations(
     user_ids: Annotated[list[UserId], Query(min_length=1, max_length=32)],
     session: Annotated[Session, Depends(get_db)],
+    language: Language = "ru-RU",
     k: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> dict[int, list[RecommendationItem]]:
 
@@ -68,7 +69,7 @@ def get_batch_recommendations(
     movie_repository = MovieRepository(session=session)
 
     return _load_recommendations(
-        recommendation_repository, movie_repository, existing_ids, k
+        recommendation_repository, movie_repository, existing_ids, language, k
     )
 
 
@@ -76,6 +77,7 @@ def get_batch_recommendations(
 def get_recommendations(
     user_id: Annotated[int, Path(ge=1, le=MAX_USER_ID)],
     session: Annotated[Session, Depends(get_db)],
+    language: Language = "ru-RU",
     k: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> list[RecommendationItem]:
 
@@ -86,5 +88,9 @@ def get_recommendations(
         raise HTTPException(status_code=404, detail=f"User {user_id} not found")
 
     return _load_recommendations(
-        RecommendationRepository(session), MovieRepository(session), [user_id], k
+        RecommendationRepository(session),
+        MovieRepository(session),
+        [user_id],
+        language,
+        k,
     )[user_id]
