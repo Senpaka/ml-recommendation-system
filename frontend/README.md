@@ -1,12 +1,8 @@
 # Кадр
 
-## Как запустить
+## Run the React app
 
-Для разработки использовались Node.js 24 и pnpm 11. Проверь их в терминале командами
-`node -v` и `pnpm -v`. Если они доступны только внутри Codex, установи Node.js 24
-для Windows и выполни `npm.cmd install -g pnpm@11` в PowerShell.
-
-Из корня репозитория запусти в PowerShell
+Use Node.js 24 and pnpm 11. From the repository root, run
 
 ```powershell
 cd frontend
@@ -14,58 +10,59 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Открой адрес из строки Local, обычно http://localhost:5173.
-Оставь терминал открытым. Чтобы остановить сервер, нажми Ctrl+C.
-После первой установки для запуска из папки frontend достаточно `pnpm dev`.
-Команда `pnpm build` проверяет типы и собирает приложение в dist.
+Open the Local URL printed by Vite, usually http://localhost:5173.
+Keep the terminal open while using the app. Press Ctrl+C to stop it.
+Use `pnpm build` to check TypeScript and create a production build in `dist/`.
 
-## Откуда берутся фильмы
+## Try the demo
 
-При первом открытии включён демопрофиль. Выбранный профиль сохраняется в
-sessionStorage при перезагрузке вкладки. Демо использует условные оценки и
-подбирает фильмы по совпадению жанров. Обложки временные, они повторяются.
+The default demo profile works without the API. It uses local illustrations,
+sample ratings and genre overlap for similar movies. Open a movie from the
+collection or rating history, or go directly to `/demo/movies/1`.
 
-Нажми карточку в подборке или истории, чтобы открыть страницу фильма.
-Для демопримера открой `/demo/movies/1`. Страница `/movies/538` использует
-данные MovieLens независимо от профиля. Распределение оценок приходит из
-`GET /movies/{id}`, до 10 похожих фильмов — из `GET /movies/{id}/similar`.
-Пустой список возможен, если соседей нет или ещё не выполнен предрасчёт.
+Choose RU or EN in the header to change the interface, movie titles and
+number formatting. The language defaults to Russian and persists in
+`localStorage`. The selected profile stays in `sessionStorage` for the tab.
 
-Для просмотра данных из PostgreSQL запусти Docker Desktop и в отдельном
-терминале из корня проекта с настроенным .env выполни
+## Connect to MovieLens
+
+With Docker Desktop running and the project environment configured,
+open a second terminal at the repository root and run
 
 ```powershell
 docker compose up -d --build api
 ```
 
-Compose запускает PostgreSQL и применяет миграции. Для содержательной
-подборки нужны пользователи и заранее рассчитанные рекомендации в базе.
-Проверь http://127.0.0.1:8000/health/ready и выбери «Демопрофиль» в правом
-верхнем углу нового интерфейса. Введи существующий ID. Если список пуст,
-сравни результат с ответом на GET /recommendations/{user_id} в
-http://127.0.0.1:8000/docs. История показывает до 20 последних оценок.
+Compose starts PostgreSQL and applies migrations. The database needs users,
+ratings and precomputed recommendations and similarities. Check
+[API readiness](http://127.0.0.1:8000/health/ready), open the profile menu
+and enter an existing MovieLens user ID. History shows up to 20 recent ratings.
+An empty list can mean that no results have been computed for this ID.
 
-Адрес http://127.0.0.1:8000/frontend пока открывает старую страницу legacy.html.
-Новое приложение запускается отдельно через Vite. В production для маршрутов
-/api потребуется настроить прокси, а для прямых ссылок React Router
-вне /api настроить возврат index.html.
+Vite forwards `/api/recommendations/1?k=10&language=ru-RU` to
+`http://127.0.0.1:8000/recommendations/1?k=10&language=ru-RU`.
+Compare the browser's Network response with the same request in
+[Swagger UI](http://127.0.0.1:8000/docs). The FastAPI route `/frontend`
+still serves the legacy page. For production, proxy `/api` to FastAPI
+with the prefix stripped and serve `index.html` for client-side routes.
 
-## Как читать код
+## Check the integration
 
-1. `index.html` содержит элемент root. В `src/main.tsx` React помещает в него App.
-2. `src/App.tsx` описывает экран. Компонент — функция, которая возвращает разметку.
-   App хранит выбранный профиль, а React Router выбирает экран по адресу.
-   Страница фильма и диаграмма оценок находятся в `src/MoviePage.tsx`.
-3. Когда они меняются, useQuery ищет данные по ключу из профиля и вкладки.
-   Данные считаются свежими одну минуту. Если нужен запрос, вызывается getMovies.
-4. `src/api.ts` получает фильмы. Например, запрос /api/recommendations/234?k=10
-   Vite пересылает на http://127.0.0.1:8000/recommendations/234?k=10
-   по правилу в `vite.config.ts`.
-5. В App метод map передаёт каждый фильм в `src/MovieCard.tsx`. Звезда
-   показывает среднюю оценку по всем пользователям, в скобках указано число
-   оценок. Личная оценка видна на обложке в истории. Оформление задают
-   классы Tailwind в разметке и правила из `src/styles.css`. Иллюстрации
-   находятся в `src/Artwork.tsx`.
+- [App.tsx](src/App.tsx) manages profile and language selection.
+  [main.tsx](src/main.tsx) configures routes and a one-minute freshness
+  interval. Every movie query includes the language in its cache key.
+- [api.ts](src/api.ts) requests `ru-RU` or `en-US`. The API reads stored
+  metadata and falls back to English for each missing translation.
+  MovieLens titles remain available without TMDB enrichment.
+- [MovieCard.tsx](src/MovieCard.tsx) loads posters from the TMDB image CDN.
+  Missing or failed images use local [illustrations](src/Artwork.tsx).
+  The star shows the MovieLens average out of five. History badges show
+  the selected user's rating.
+- [MoviePage.tsx](src/MoviePage.tsx) loads `/movies/{id}` and up to ten
+  results from `/movies/{id}/similar`. For example, `/movies/538` always
+  uses the API, even with a demo profile. Switch languages on the page
+  and check both the movie and its similar titles. The TMDB score uses
+  a ten-point scale. Missing details and links are omitted. Trailers
+  open on YouTube in a new tab.
 
-Для первого эксперимента замени «Кино для вас» в App.tsx на «Что посмотреть сегодня»
-и сохрани файл. Vite обновит открытую страницу автоматически.
+This product uses the TMDB API but is not endorsed or certified by TMDB.
