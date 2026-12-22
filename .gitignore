@@ -29,6 +29,12 @@ ENV/
 .DS_Store
 Thumbs.db
 
+# Local agent instructions and project notes
 AGENTS.md
 LEARNING.md
 BACKLOG.md
+/PROJECT.md
+/HANDOFF.md
+/DECISIONS.md
+/ROADMAP.md
+/EXPERIMENTS.md
